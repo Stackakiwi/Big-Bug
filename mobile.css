@@ -469,6 +469,28 @@ html body #settings .volumeControl { min-width: 0; flex: 0 1 52%; gap: 8px; }
 html body #settings .volumeControl input[type="range"] { min-width: 44px; width: 100%; height: 44px; }
 html body #settings .volumeValue { min-width: 39px; font-size: 13px; }
 html body #settings .toggleBtn { flex: 0 0 auto; min-width: 66px !important; }
+
+#base .shopUpgradeDetails { flex: 1 1 auto; min-width: 0; }
+#base .shopUpgradeMeter {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 3px;
+  width: min(138px, 100%);
+  margin-top: 8px;
+  padding-inline: 2px;
+}
+#base .shopUpgradeMeter > span {
+  height: 10px;
+  transform: skewX(-17deg);
+  background: #23412c;
+  border: 1px solid #779373;
+  border-radius: 2px;
+}
+#base .shopUpgradeMeter > .filled {
+  background: linear-gradient(#c1e985, #78bd48);
+  border-color: #d1ef9d;
+  box-shadow: inset 0 -2px #4d8d38;
+}
 html body #settings #settingsBackBtn, html body #settings .settingsHelpBtn,
 html body #help .helpBack { display: block; width: 100%; margin: 14px 0 0 !important; }
 
@@ -594,7 +616,6 @@ body[data-bb-garden-hud="true"] #gameStage #hud .hudHealth {
 }
 body[data-bb-garden-hud="true"] #gameStage #hud .hudHealth .bbHeartIcon {
   font-size: .8em;
-  margin-inline: 3px 5px;
 }
 body[data-bb-garden-hud="true"] #gameStage #hud .hudWave {
   font-size: clamp(19px, 5.75cqi, 29px) !important;

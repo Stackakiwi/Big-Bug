@@ -356,8 +356,8 @@ to{transform:translateX(calc(100vw + 85px)) rotate(5deg)}}
 
 
 .bbIcon{display:inline-block;position:relative;width:1.15em;height:1.15em;vertical-align:-.19em;flex:0 0 auto}
-.bbHeartIcon{width:1.12em;height:1em;transform:rotate(-45deg);border-radius:20% 0 20% 20%;background:#df5149;box-shadow:inset 2px 2px #ff8b78,0 2px 0 #742b28}
-.bbHeartIcon:before,.bbHeartIcon:after{content:"";position:absolute;background:inherit;border-radius:50%;width:100%;height:100%}.bbHeartIcon:before{top:-50%;left:0}.bbHeartIcon:after{left:50%;top:0}
+.bbHeartIcon{width:1.58em;height:1.48em;background:var(--bb-heart-art) center/contain no-repeat}
+#hud .hudHealth .bbHeartIcon{width:1.95em;height:1.82em;margin-inline:-1px 3px}
 .bbBoltIcon{width:.72em;height:1.25em;background:#f6b72b;clip-path:polygon(58% 0,8% 58%,45% 58%,29% 100%,94% 42%,57% 42%);filter:drop-shadow(0 2px 0 #6c4913)}
 #upgrade .choice .upgradeMark .bbBoltIcon.dragonflyReflexBolt{font-size:62px!important;width:.82em!important;height:1.42em!important;filter:drop-shadow(0 3px 0 #6c4913) drop-shadow(0 0 5px #f6b72b66)!important}
 .bbSparkIcon:before,.bbSparkIcon:after{content:"";position:absolute;inset:5%;background:#f5b52d;clip-path:polygon(50% 0,60% 39%,100% 50%,60% 61%,50% 100%,40% 61%,0 50%,40% 39%)}.bbSparkIcon:after{transform:translate(48%,-38%) scale(.48);opacity:.8}
@@ -875,7 +875,7 @@ body:has(#gameover:not(.hidden)) #endlessRepelBtn{display:none!important}
 #gardenBook .gardenBookPanel{padding-bottom:26px!important}
 
 
-#base .shopIcon .bbHeartIcon.shopDrawn{font-size:22px;margin-left:12px;margin-right:12px}
+#base .shopIcon .bbHeartIcon.shopDrawn{font-size:22px;margin:0}
 
 #hud .hudWave,#hud .hudWave.waveDouble,#hud .hudWave.waveTriple{font-size:26px!important;line-height:1!important;letter-spacing:-1px!important;gap:2px!important;padding-left:2px!important;padding-right:2px!important;overflow:visible!important}
 /* HUD polish — clearer WAVE 5 spacing. */
@@ -1027,7 +1027,7 @@ body:has(#gameover:not(.hidden)) #endlessRepelBtn{display:none!important}
 #upgrade .choice .rarity,#upgrade .choice .art{display:none!important}
 #upgrade .choice .upgradeMark{grid-column:2!important;grid-row:1/3!important;position:static!important;transform:none!important;width:82px!important;height:82px!important;margin:0!important;display:flex!important;align-items:center!important;justify-content:center!important;align-self:center!important;justify-self:center!important;opacity:1!important}
 #upgrade .choice .upgradeMark .bbSwordSvg{width:76px!important;height:76px!important;filter:drop-shadow(0 3px 1px #0004)!important}
-#upgrade .choice .upgradeMark .bbHeartIcon{font-size:54px!important;width:1.12em!important;height:1em!important;filter:drop-shadow(0 3px 1px #0003)}
+#upgrade .choice .upgradeMark .bbHeartIcon{font-size:54px!important;width:1.75em!important;height:1.65em!important;filter:drop-shadow(0 3px 1px #0003)}
 #upgrade .choice .upgradeMark .leafCurrencyIcon.bbLeafIcon{width:72px!important;height:72px!important;margin:0!important;filter:drop-shadow(0 2px 1px #0004) drop-shadow(0 0 5px #b8e85c88)!important}
 #upgrade .choice .upgradeMark .bbUpgradeIcon{width:76px!important;height:76px!important}
 #upgrade .choice .buddyUpgradeIcon{width:76px!important;height:76px!important;filter:drop-shadow(0 3px 1px #0004)!important}
@@ -1334,7 +1334,7 @@ body.g159 #upgrade .choice .buddyUpgradeIcon{
    A continuous curve keeps velocity smooth across the whole achievement burst. */
 .achievementClaimFx{position:fixed;inset:0;z-index:3100;display:block;pointer-events:none;contain:layout paint}
 </style>
-<link rel="stylesheet" href="mobile.css?v=19.1.0-ios.24">
+<link rel="stylesheet" href="mobile.css?v=19.1.0-ios.28">
 </head>
 <body>
 <div id="gameStage" aria-label="Garden arena">
@@ -1390,9 +1390,9 @@ body.g159 #upgrade .choice .buddyUpgradeIcon{
     <div class="muted homeBestFancy">BEST WAVE&nbsp; <b id="homeBest">0</b><span id="endlessBestWrap" class="hidden"> &nbsp;•&nbsp; MOSQUITO MODE&nbsp; <b id="homeEndlessBest">0</b></span></div>
   </div>
   <div class="homeFooter">
-    <div class="versionCorner" aria-hidden="true">v19.1.0-ios.26</div>
+    <div class="versionCorner" aria-hidden="true">v19.1.0-ios.28</div>
     <button id="homeCreditsBtn" class="btn dark small hidden" data-action="credits" aria-label="Credits">CREDITS</button>
-    <button id="globalSettingsBtn" class="btn dark small" data-action="settings" aria-label="Settings">⚙️ SETTINGS</button>
+    <button id="globalSettingsBtn" class="btn dark small" data-action="settings" aria-label="Settings">SETTINGS</button>
   </div>
 </section>
 
@@ -1490,7 +1490,7 @@ body.g159 #upgrade .choice .buddyUpgradeIcon{
 
 <section id="settings" class="screen hidden">
  <div class="panel">
-  <h2>⚙️ SETTINGS</h2>
+  <h2>SETTINGS</h2>
   <p class="muted settingsIntro">Tweak the garden to your liking.</p>
   <div class="settingRow"><div class="settingText"><b>Music</b><div class="muted">Title and boss music</div></div><button class="toggleBtn" id="musicToggle" data-setting="music">ON</button></div>
   <div class="settingRow"><div class="settingText"><b>Sound Effects</b><div class="muted">Attacks, pickups, upgrades, and hits</div></div><button class="toggleBtn" id="sfxToggle" data-setting="sfx">ON</button></div>
@@ -1614,6 +1614,22 @@ const bbSetInterval=window.BBGameTimers.setInterval,bbClearInterval=window.BBGam
 
 const C=document.getElementById('game'),X=C.getContext('2d',{alpha:true});
 const BG=document.getElementById('arenaBg'),BGX=BG.getContext('2d',{alpha:false});
+// Paint the shared art once for HUD icons, upgrades, and healing effects.
+const heartArt=(() => {
+ const canvas=document.createElement('canvas');canvas.width=canvas.height=192;
+ const ctx=canvas.getContext('2d');
+ ctx.scale(3,3);ctx.translate(32,32);ctx.scale(1.1,1.1);ctx.translate(-32,-32);
+ const outline=new Path2D('M32 55 C27 55 8 40 5.5 25 C3.5 15 10 9 18 9 C25 9 29 13 32 17 C35 13 39 9 46 9 C54 9 60.5 15 58.5 25 C56 40 37 55 32 55Z');
+ ctx.fillStyle='#ef6959';ctx.fill(outline);
+ ctx.save();ctx.clip(outline);
+ ctx.fillStyle='#c74340';ctx.fill(new Path2D('M50 10 C57 21 49 35 38 45 Q34 49 31 55 Q48 53 62 29 L62 8Z'));
+ ctx.restore();
+ ctx.strokeStyle='#552621';ctx.lineWidth=3.4;ctx.lineJoin='round';ctx.stroke(outline);
+ ctx.strokeStyle='#ffad91';ctx.lineWidth=3.2;ctx.lineCap='round';
+ ctx.stroke(new Path2D('M12 23 Q11 16 18 15 Q22 15 24.5 18'));
+ return canvas;
+})();
+document.documentElement.style.setProperty('--bb-heart-art',`url("${heartArt.toDataURL()}")`);
 let W=0,H=0,D=1,arenaBgKey='',arenaFloorBounds;
 const MOBILE_CANVAS_RENDER=window.BBMobile.state.touch;
 const DESKTOP_PERF_RENDER=!MOBILE_CANVAS_RENDER;
@@ -2895,13 +2911,23 @@ const UPGRADE_GOLD_COST=10;
 function buildShop(){
  const s=save.upgrades;
  const rows=[
-   ['<span class="bbIcon bbHeartIcon shopDrawn"></span>','Harder Shell',`+10% Base Health — ${s.hp}/10`,permanentUpgradeLeafCost('hp',s.hp),'hp'],
-   ['<svg class="bbSwordSvg shopDrawn" viewBox="0 0 48 48" aria-hidden="true"><path d="M36.8 4.8 40.9 2.9 42.5 10.5 25.8 28.6l-6.4-6.4z" fill="#f4f1df" stroke="#29322d" stroke-width="1.7" stroke-linejoin="round"/><path d="m37.4 7.3 2.6 2.6-15.5 16.8-2.9-2.9z" fill="#c8d0cc" opacity=".9"/><path d="m16.2 20.1 11.7 11.7" stroke="#d69b35" stroke-width="5" stroke-linecap="round"/><path d="m16.2 26.4 5.6 5.6" stroke="#593b1e" stroke-width="4" stroke-linecap="round"/><path d="m14.3 28.3 5.4 5.4" stroke="#7b4a27" stroke-width="5" stroke-linecap="round"/><circle cx="13.2" cy="34.8" r="3.3" fill="#d69b35" stroke="#593b1e" stroke-width="1.5"/></svg>','Sharper Bite',`+10% Base Damage — ${s.dmg}/10`,permanentUpgradeLeafCost('dmg',s.dmg),'dmg'],
-   ['<span class="bbIcon bbBoltIcon shopDrawn"></span>','Quicker Reflexes',`+10% Attack Speed — ${s.magnet}/10`,permanentUpgradeLeafCost('magnet',s.magnet),'magnet'],
-   ['<span class="bbIcon bbSparkIcon shopDrawn"></span>','Garden Wisdom',`+10% Pickup Range & Leaves — ${s.coins}/10`,permanentUpgradeLeafCost('coins',s.coins),'coins']
+   ['<span class="bbIcon bbHeartIcon shopDrawn"></span>','Harder Shell','+10% Base Health',permanentUpgradeLeafCost('hp',s.hp),'hp'],
+   ['<svg class="bbSwordSvg shopDrawn" viewBox="0 0 48 48" aria-hidden="true"><path d="M36.8 4.8 40.9 2.9 42.5 10.5 25.8 28.6l-6.4-6.4z" fill="#f4f1df" stroke="#29322d" stroke-width="1.7" stroke-linejoin="round"/><path d="m37.4 7.3 2.6 2.6-15.5 16.8-2.9-2.9z" fill="#c8d0cc" opacity=".9"/><path d="m16.2 20.1 11.7 11.7" stroke="#d69b35" stroke-width="5" stroke-linecap="round"/><path d="m16.2 26.4 5.6 5.6" stroke="#593b1e" stroke-width="4" stroke-linecap="round"/><path d="m14.3 28.3 5.4 5.4" stroke="#7b4a27" stroke-width="5" stroke-linecap="round"/><circle cx="13.2" cy="34.8" r="3.3" fill="#d69b35" stroke="#593b1e" stroke-width="1.5"/></svg>','Sharper Bite','+10% Base Damage',permanentUpgradeLeafCost('dmg',s.dmg),'dmg'],
+   ['<span class="bbIcon bbBoltIcon shopDrawn"></span>','Quicker Reflexes','+10% Attack Speed',permanentUpgradeLeafCost('magnet',s.magnet),'magnet'],
+   ['<span class="bbIcon bbSparkIcon shopDrawn"></span>','Garden Wisdom','+10% Pickup Range & Leaves',permanentUpgradeLeafCost('coins',s.coins),'coins']
  ];
  $('shop').innerHTML=`<div class="shopCurrency goldCurrency"><b><span class="goldLeafIcon" aria-hidden="true"></span>Gold Leaves</b><span id="shopGold" class="goldCount">${formatLeafCount(save.goldLeaves||0)}</span></div><div class="shopCurrency"><b><span class="leafCurrencyIcon bbLeafIcon" aria-hidden="true"></span>Leaves</b><span class="scrapCount">${formatLeafCount(save.scrap)}</span></div>`+
-  rows.map(r=>`<div class="shopRow"><div class="left"><span class="shopIcon">${r[0]}</span><div><b>${r[1]}</b><div class="muted">${r[2]}</div></div></div><div class="shopBuyStack"><button class="btn small green" data-buy="${r[4]}" ${s[r[4]]>=10?'disabled':''}>${s[r[4]]>=10?'MAX':`<span class="leafCurrencyIcon bbLeafIcon" aria-hidden="true"></span>${r[3]}`}</button><button class="btn small goldUpgradeBtn" data-buy-gold="${r[4]}" ${s[r[4]]>=10?'disabled':''}>${s[r[4]]>=10?'MAX':`<span class="goldLeafIcon" aria-hidden="true"></span>${UPGRADE_GOLD_COST}`}</button></div></div>`).join('');
+  rows.map(([icon,name,description,cost,key])=>{
+   const level=s[key],maxed=level>=10;
+   const segments=Array.from({length:10},(_,i)=>`<span${i<level?' class="filled"':''}></span>`).join('');
+   return `<div class="shopRow"><div class="left"><span class="shopIcon">${icon}</span><div class="shopUpgradeDetails">
+    <b>${name}</b><div class="muted">${description}</div>
+    <span class="shopUpgradeMeter" role="meter" aria-label="${name} level" aria-valuemin="0" aria-valuemax="10" aria-valuenow="${level}">${segments}</span>
+   </div></div><div class="shopBuyStack">
+    <button class="btn small green" data-buy="${key}" ${maxed?'disabled':''}>${maxed?'MAX':`<span class="leafCurrencyIcon bbLeafIcon" aria-hidden="true"></span>${cost}`}</button>
+    <button class="btn small goldUpgradeBtn" data-buy-gold="${key}" ${maxed?'disabled':''}>${maxed?'MAX':`<span class="goldLeafIcon" aria-hidden="true"></span>${UPGRADE_GOLD_COST}`}</button>
+   </div></div>`;
+  }).join('');
  $('shop').querySelectorAll('[data-buy]').forEach(btn=>btn.onclick=()=>buyShop(btn.dataset.buy));
  $('shop').querySelectorAll('[data-buy-gold]').forEach(btn=>btn.onclick=()=>buyShopGold(btn.dataset.buyGold));
 }
@@ -5796,15 +5822,9 @@ function paintGoldArenaBackground(cacheKey){
  }
  paintArenaBackgroundFromCache(cacheKey);
 }
-const HEART_FX_BODY=new Path2D(),HEART_FX_HIGHLIGHT=new Path2D();
-HEART_FX_BODY.moveTo(0,13);HEART_FX_BODY.bezierCurveTo(-4,8,-13,2,-13,-6);HEART_FX_BODY.bezierCurveTo(-13,-13,-4,-16,1,-9);
-HEART_FX_BODY.bezierCurveTo(7,-16,15,-12,15,-5);HEART_FX_BODY.bezierCurveTo(15,3,6,9,0,13);HEART_FX_BODY.closePath();
-HEART_FX_HIGHLIGHT.moveTo(-8,-7);HEART_FX_HIGHLIGHT.quadraticCurveTo(-4,-11,0,-8);
 function drawBigBugHeartFx(x,y,size=30){
- X.save();X.translate(x,y);const sc=size/30;X.scale(sc,sc);
- X.fillStyle='#df5149';X.strokeStyle='#742b28';X.lineWidth=2.2;X.lineJoin='round';
- X.fill(HEART_FX_BODY);X.stroke(HEART_FX_BODY);
- X.strokeStyle='#ff8b78';X.lineWidth=2;X.stroke(HEART_FX_HIGHLIGHT);X.restore();
+ const side=size*1.08,half=side/2;
+ X.drawImage(heartArt,x-half,y-half,side,side);
 }
 function drawFinalArenaPurification(){
  const fp=game?.finalPurify;if(!fp)return;const t=fp.elapsed||0;
