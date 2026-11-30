@@ -221,18 +221,53 @@ html body #home.screen {
  #gardenBookBtn .bookGlyph{width:43px;height:37px}
 }
 #home #homeAchievementsBtn{
-  min-width: 0;
-  background:linear-gradient(180deg,#f5c34c,#d89a2d 63%,#a76b1f)!important;
+  display:grid;place-items:center;flex:0 0 44px;
+  width:44px;height:44px;min-width:44px;min-height:44px;
+  padding:0;border-radius:14px;
+  background:linear-gradient(180deg,#f9d461,#e7ab37 63%,#b67a21)!important;
   border:2px solid #ffe4a1!important;color:#35260e!important;
   box-shadow:inset 0 2px #fff3c59c,inset 0 -4px #8b581d,0 5px 0 #5c451f,0 7px 13px #0004!important;
-  text-shadow:0 1px #ffedbd!important;font:1000 clamp(11px,2.5vw,17px)/1.1 ui-rounded,system-ui,-apple-system,sans-serif;
-  letter-spacing:-.3px;white-space:nowrap;cursor:pointer;
+  cursor:pointer;
+}
+#home .homeAchievementRibbon {
+  position:relative;width:28px;height:30px;display:block;
+}
+#home .homeAchievementRibbon::before {
+  content:"";position:absolute;left:4px;right:4px;bottom:0;height:15px;
+  background:linear-gradient(90deg,#763021,#c14b31 28%,#9f3928 50%,#cd593b 73%,#792e23);
+  clip-path:polygon(10% 0,90% 0,100% 100%,74% 80%,57% 94%,50% 59%,43% 94%,26% 80%,0 100%);
+}
+#home .homeAchievementRibbon::after {
+  content:"";position:absolute;left:50%;top:0;width:22px;height:22px;
+  box-sizing:border-box;transform:translateX(-50%);border-radius:50%;
+  background:radial-gradient(circle at 35% 26%,#fff2ac,#ffd263 55%,#d7912c);
+  border:1px solid #895123;box-shadow:inset 0 0 0 2px #ffe093,0 1px #7b421c;
+}
+#home .homeAchievementRibbon i {
+  position:absolute;z-index:1;left:50%;top:11px;width:13px;height:13px;
+  transform:translate(-50%,-50%);
+  background:linear-gradient(#8d4319,#ad611f);
+  clip-path:polygon(50% 0,64% 34%,100% 38%,73% 62%,81% 100%,50% 80%,19% 100%,27% 62%,0 38%,36% 34%);
 }
 
 #home .homeHeader, #home .homeFooter {
   display: flex; align-items: center; gap: 8px; width: 100%; flex: 0 0 auto;
 }
 #home .homeHeader { justify-content: space-between; }
+#home .homeBalances {
+  display:flex;align-items:center;justify-content:center;gap:clamp(6px,2.3cqi,13px);
+  min-width:0;flex:1 1 auto;font-size:clamp(12px,4.05cqi,19px);
+  color:#1a3418;text-shadow:0 1px 1px #efffc9b0;
+  font-weight:900;font-variant-numeric:tabular-nums;
+}
+#home .homeBalance { display:flex;align-items:center;gap:3px;white-space:nowrap; }
+#home .homeBalance :is(.bbLeafIcon,.goldLeafIcon) {
+  position:relative;width:1.35em;height:1.35em;flex:0 0 1.35em;
+  margin:0;filter:drop-shadow(0 1px 0 #2c51197a);
+}
+#home .homeBalance .bbLeafIcon { font-size:inherit; }
+#home .homeHeader .homeGoldBalance { min-width:56px;flex:0 0 auto; }
+#home .homeGoldBalance small { margin-left:0; }
 #home .homeFooter { justify-content: flex-end; margin-top: auto; }
 #home .homeHeader .btn, #home .homeFooter .btn {
   padding: 9px 12px; margin: 0; font-size: 12px;
@@ -298,6 +333,9 @@ html body #home.screen {
   #home .homeMenuRow .bbIcon { display: none; }
   #home .homeHeader .btn, #home .homeFooter .btn { padding-inline: 8px; }
   #home .homeGoldBalance { padding-inline: 8px; }
+}
+@container bbMenu (max-width: 255px) {
+  #home .homeBalances { flex-wrap:wrap;gap:0 4px; }
 }
 @container bbMenu (min-width: 560px) {
   #home #gardenBookBtn .bookGlyph { transform: scale(1.55); }
@@ -537,6 +575,121 @@ body[data-bb-reduce-motion="true"] #mobileActions button {
 @container bbStage (max-width: 360px) {
   #gameStage #hud .pill:not(.hudWave) { font-size: 11px !important; }
 }
+
+/* Story and Mosquito Mode share the roomy HUD and the compact garden buttons. */
+body[data-bb-garden-hud="true"] #gameStage #hud {
+  left: calc(var(--bb-surface-inset-left, 0px) + 10px) !important;
+  right: calc(var(--bb-surface-inset-right, 0px) + 10px) !important;
+  grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr);
+}
+body[data-bb-garden-hud="true"] #gameStage #hud .pill {
+  min-height: 36px;
+  padding: 5px 0 !important;
+  font-size: clamp(14px, 4.18cqi, 21px) !important;
+  font-variant-numeric: tabular-nums;
+}
+body[data-bb-garden-hud="true"] #gameStage #hud .hudHealth {
+  justify-content: flex-start;
+  gap: 2px;
+}
+body[data-bb-garden-hud="true"] #gameStage #hud .hudHealth .bbHeartIcon {
+  font-size: .8em;
+  margin-inline: 3px 5px;
+}
+body[data-bb-garden-hud="true"] #gameStage #hud .hudWave {
+  font-size: clamp(19px, 5.75cqi, 29px) !important;
+}
+body[data-bb-garden-hud="true"] #gameStage #hud .hudWave #wave:empty { display: none; }
+@container bbStage (max-width: 360px) {
+  body[data-bb-garden-hud="true"] #gameStage #hud .hudWave:has(#wave:empty) #waveLabel {
+    max-width: 4.7em;
+    white-space: normal;
+  }
+  body[data-bb-garden-hud="true"] #gameStage:has(#hud #wave:empty) #bossbar {
+    top: calc(var(--bb-surface-inset-top, 0px) + 64px) !important;
+  }
+}
+body[data-bb-garden-hud="true"] #gameStage #hud .hudWave.storyBossWave #waveProgress {
+  font-size: 12px !important;
+  margin: 0 !important;
+}
+body[data-bb-garden-hud="true"] #gameStage #pauseBtn {
+  top: auto !important;
+  right: auto !important;
+  left: calc(var(--bb-surface-inset-left, 0px) + 8px) !important;
+  bottom: calc(var(--bb-surface-inset-bottom, 0px) + 8px) !important;
+  font-size: 0;
+}
+body[data-bb-garden-hud="true"] #gameStage #pauseBtn::before { inset: 8px; }
+body[data-bb-garden-hud="true"] #gameStage #pauseBtn::after {
+  content: "";
+  top: 50%;
+  left: 50%;
+  right: auto;
+  width: 9px;
+  height: 13px;
+  border-radius: 1px;
+  transform: translate(-50%, -50%);
+  background: linear-gradient(90deg, #fbffed 0 3px, transparent 3px 6px, #fbffed 6px);
+}
+body[data-bb-garden-hud="true"]:not([data-bb-layout^="fold-"])[data-bb-control="joystick"] #mobileControlDeck {
+  bottom: calc(var(--bb-app-height) - var(--bb-stage-top) - var(--bb-stage-height) + var(--bb-stage-safe-bottom) + 60px);
+}
+body[data-bb-garden-hud="true"] #mobileActions #boostBtn {
+  flex: 0 1 78px !important;
+  justify-self: end;
+  min-width: 66px !important;
+  max-width: 84px;
+  min-height: 44px !important;
+  height: 44px !important;
+  padding: 4px 6px !important;
+  border-radius: 18px 9px 18px 9px !important;
+  border-color: #b5de7d;
+  background: linear-gradient(154deg, #6ab345, #458238 48%, #2a562a);
+  color: #fff9e5;
+  box-shadow: inset 0 1px #edffd275, inset 0 -3px #234223, 0 3px #17351e;
+  text-shadow: 0 1px 2px #16311a;
+  font-size: 11px !important;
+}
+body[data-bb-garden-hud="true"] #mobileActions #boostBtn .bbBoostCaption,
+body[data-bb-garden-hud="true"] #mobileActions #boostBtn small {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+body[data-bb-garden-hud="true"] #mobileActions #boostBtn small {
+  min-height: 13px;
+  margin: 2px auto 0;
+  color: #f0f8d9;
+}
+body[data-bb-garden-hud="true"] #mobileActions #boostBtn small .bbLeafIcon {
+  position: relative;
+  width: 14px;
+  height: 14px;
+  flex: 0 0 14px;
+  margin: 0;
+  filter: none;
+}
+body[data-bb-garden-hud="true"] #mobileActions #boostBtn .bbHeartIcon {
+  font-size: .78em;
+  margin-inline: 2px 3px;
+}
+body[data-bb-garden-hud="true"] #mobileActions #boostBtn:disabled {
+  border-color: #8daa70;
+  background: linear-gradient(154deg, #4e7345, #2c4e31);
+  opacity: .77;
+}
+body[data-bb-garden-hud="true"] #mobileActions #boostBtn.active {
+  background: linear-gradient(154deg, #ffe687, #f1ae40 53%, #ba781e);
+  border-color: #ffe7a9;
+  color: #372410;
+  text-shadow: 0 1px #ffeeb791;
+  box-shadow: inset 0 1px #fff6b6a1, inset 0 -3px #9c591a, 0 3px #60360e;
+  animation: none;
+}
+body[data-bb-garden-hud="true"] #mobileActions #boostBtn.active small { color: inherit; }
+
 body[data-bb-layout="fold-horizontal"][data-bb-deck-compact="true"] #mobileRunSummary,
 body[data-bb-layout="fold-horizontal"][data-bb-deck-compact="true"] #mobileControlHint { display: none; }
 body[data-bb-layout="fold-horizontal"][data-bb-deck-compact="true"] #mobileControlDeck {

@@ -378,7 +378,20 @@ to{transform:translateX(calc(100vw + 85px)) rotate(5deg)}}
 .goldCurrency{border-color:#a77c24!important;background:linear-gradient(145deg,#3a3218,#27240f)!important;color:#fff2b0}.goldCount{font-size:25px;color:#ffd94d;font-weight:1000}
 .goldUnlockBtn{background:#e6b62c!important;box-shadow:inset 0 -4px #9d7116,0 5px 0 #1f3b20!important}.continueGold{background:#e7b72e!important;box-shadow:inset 0 -4px #9b6c13,0 5px 0 #1f3b20!important}
 #gameover #goldContinueBtn{display:block;margin:14px auto;width:min(100%,470px)}.continueGold:disabled{opacity:.48;filter:saturate(.55);cursor:default}
-#gameover .bankedLeavesNotice{display:flex;align-items:center;justify-content:center;gap:10px;margin:16px auto 8px;padding:13px 15px;width:min(100%,450px);border-radius:17px;border:2px solid #9de16d;background:linear-gradient(180deg,#5fae3d 0%,#3f7f30 46%,#295826 100%);box-shadow:inset 0 2px 0 #dff7b6aa,inset 0 -4px 0 #1f4a1b,0 0 0 1px #cfff9b55,0 8px 18px #0005,0 0 18px #7df06a2b;color:#efffcc;font-weight:1000;font-size:clamp(22px,5vw,34px);line-height:1.08;text-align:center;text-shadow:0 2px 0 #285021,0 0 10px #c8ff9b33}#gameover .bankedLeavesNotice .leafCurrencyIcon.bbLeafIcon{width:32px;height:32px;flex:0 0 32px;filter:drop-shadow(0 0 10px #cfff87) drop-shadow(0 1px 0 #183114)}#gameover .bankedLeavesNotice #earnedLeaves{font-size:1.16em;line-height:1;color:#fffef1;text-shadow:0 2px 0 #305d26,0 0 12px #eaffbe66}#gameover .bankedLeavesNotice .bankedText{display:block}#gameover .bankedLeavesNotice .bankedLabel{display:block}#gameover .bankedLeavesNotice .bankedSub{display:block;font-size:.58em;line-height:1.05;letter-spacing:.1px;color:#f4ffd9;opacity:.98;margin-top:4px;text-shadow:0 1px 0 #2b5723}@media(max-width:430px){#gameover .bankedLeavesNotice{font-size:clamp(20px,6.4vw,28px);padding:12px 12px;gap:8px;width:min(100%,430px)}#gameover .bankedLeavesNotice .leafCurrencyIcon.bbLeafIcon{width:28px;height:28px;flex-basis:28px}}
+#gameover .bankedLeavesNotice{
+  display:flex;align-items:center;justify-content:center;gap:7px;
+  opacity:1;
+  width:min(100%,278px);margin:15px auto 10px;padding:10px 11px;
+  border:2px solid #bbee81;border-radius:15px;
+  background:linear-gradient(165deg,#9cde56,#79c53e 55%,#62aa32);
+  box-shadow:inset 0 2px #deffa177,inset 0 -3px #3d801e,0 4px #2d5c1c;
+  color:#193717;font-size:clamp(17px,5.2vw,23px);font-weight:900;
+  line-height:1.1;text-shadow:0 1px #d9ff9a8a;white-space:nowrap;
+}
+#gameover .bankedLeavesNotice .bbLeafIcon{
+  position:relative;width:25px;height:25px;flex:0 0 25px;margin:0;filter:none;
+}
+#gameover .bankedLeavesNotice #earnedLeaves{font-size:1.14em;font-variant-numeric:tabular-nums}
 
 .shopDrawn{font-size:34px;margin:0 7px}.shopIcon{display:flex;align-items:center;justify-content:center}
 #bugs .panel,#base .panel{background:linear-gradient(160deg,#0d2a19,#071b10 70%,#04130b);border-color:#557354}
@@ -1321,7 +1334,7 @@ body.g159 #upgrade .choice .buddyUpgradeIcon{
    A continuous curve keeps velocity smooth across the whole achievement burst. */
 .achievementClaimFx{position:fixed;inset:0;z-index:3100;display:block;pointer-events:none;contain:layout paint}
 </style>
-<link rel="stylesheet" href="mobile.css?v=19.1.0-ios.15">
+<link rel="stylesheet" href="mobile.css?v=19.1.0-ios.24">
 </head>
 <body>
 <div id="gameStage" aria-label="Garden arena">
@@ -1355,8 +1368,12 @@ body.g159 #upgrade .choice .buddyUpgradeIcon{
 <section id="home" class="screen">
   <canvas id="titleGarden" aria-hidden="true"></canvas>
   <div class="homeHeader">
-    <button id="homeAchievementsBtn" class="btn" data-action="achievements" aria-label="Open Achievements">ACHIEVEMENTS</button>
-    <button class="homeGoldBalance" data-action="goldShop" aria-label="Open Gold Leaf Shop"><span class="goldLeafIcon" aria-hidden="true"></span><span id="homeGold">0</span><small> SHOP</small></button>
+    <button id="homeAchievementsBtn" class="btn" data-action="achievements" aria-label="Open Achievements"><span class="homeAchievementRibbon" aria-hidden="true"><i></i></span></button>
+    <div class="homeBalances" role="group" aria-label="Leaf balances">
+      <span class="homeBalance"><span class="leafCurrencyIcon bbLeafIcon" role="img" aria-label="Leaves"></span><b id="homeLeaves">0</b></span>
+      <span class="homeBalance"><span class="goldLeafIcon" role="img" aria-label="Gold Leaves"></span><b id="homeGold">0</b></span>
+    </div>
+    <button class="homeGoldBalance" data-action="goldShop" aria-label="Open Gold Leaf Shop"><small>SHOP</small></button>
   </div>
   <div class="homeContent">
     <div class="homeBrand">
@@ -1373,7 +1390,7 @@ body.g159 #upgrade .choice .buddyUpgradeIcon{
     <div class="muted homeBestFancy">BEST WAVE&nbsp; <b id="homeBest">0</b><span id="endlessBestWrap" class="hidden"> &nbsp;•&nbsp; MOSQUITO MODE&nbsp; <b id="homeEndlessBest">0</b></span></div>
   </div>
   <div class="homeFooter">
-    <div class="versionCorner" aria-hidden="true">v19.1.0-ios.21</div>
+    <div class="versionCorner" aria-hidden="true">v19.1.0-ios.26</div>
     <button id="homeCreditsBtn" class="btn dark small hidden" data-action="credits" aria-label="Credits">CREDITS</button>
     <button id="globalSettingsBtn" class="btn dark small" data-action="settings" aria-label="Settings">⚙️ SETTINGS</button>
   </div>
@@ -1579,7 +1596,7 @@ body.g159 #upgrade .choice .buddyUpgradeIcon{
   <h2 id="overTitle">RUN COMPLETE!</h2>
   <p id="overSub">You survived.</p>
   <div class="stats"><div class="stat"><b id="overWave">0</b>Waves</div><div class="stat"><b id="overKills">0</b>Defeated</div><div class="stat"><b id="overCoins">0</b>Leaves</div></div>
-  <p class="bankedLeavesNotice"><span class="leafCurrencyIcon bbLeafIcon" aria-hidden="true"></span><span class="bankedText"><span class="bankedLabel"><b id="earnedLeaves">0</b> Leaves secured at Bug Camp</span><span class="bankedSub">Your collected Leaves are safely stored.</span></span></p>
+  <p class="bankedLeavesNotice"><span class="leafCurrencyIcon bbLeafIcon" role="img" aria-label="Leaves"></span><b id="earnedLeaves">0</b> <span>secured</span></p>
   <button id="goldContinueBtn" class="btn continueGold hidden" data-action="goldContinue"><span class="goldLeafIcon" aria-hidden="true"></span>CONTINUE — 10</button><button class="btn green" data-action="play">NEW RUN</button><button class="btn dark" data-action="home">HOME</button>
  </div>
 </section>
@@ -1588,7 +1605,7 @@ body.g159 #upgrade .choice .buddyUpgradeIcon{
 <script src="game-timers.js"></script>
 <script src="content-settings.js?v=19.1.0-ios.9"></script>
 <script src="arena-designs.js?v=19.1.0-ios.9"></script>
-<script src="sprite-art.js?v=19.1.0-ios.20"></script>
+<script src="sprite-art.js?v=19.1.0-ios.26"></script>
 <script>
 const BB_DEV_MODE=false; // Production builds have no developer entry points.
 const bbSetTimeout=window.BBGameTimers.setTimeout,bbClearTimeout=window.BBGameTimers.clearTimeout;
@@ -1897,16 +1914,16 @@ function drawClassicMedievalArmor(ctx,id,size=28){
  }
  ctx.restore();
 }
-function drawPlayableBug(ctx,id,size=28,glow=false,legPhase=0,legAmp=0,armored=false){
+function drawPlayableBug(ctx,id,size=28,glow=false,legPhase=0,legAmp=0,armored=false,blink=false){
  if(game?.mode==='gold'){
    drawClassicPlayableBug(ctx,id,size,glow,legPhase,legAmp,armored);
    if(armored)drawClassicMedievalArmor(ctx,id,size);
    return;
  }
- window.BBRoundedSprites.player(ctx,id,size,glow,legPhase,legAmp,armored);
+ window.BBRoundedSprites.player(ctx,id,size,glow,legPhase,legAmp,armored,blink);
 }
-function drawPlayerStyled(ctx,id,size=28,glow=false,legPhase=0,legAmp=0){
- drawPlayableBug(ctx,id,size,glow,legPhase,legAmp,medievalEquipped(id));
+function drawPlayerStyled(ctx,id,size=28,glow=false,legPhase=0,legAmp=0,blink=false){
+ drawPlayableBug(ctx,id,size,glow,legPhase,legAmp,medievalEquipped(id),blink);
 }
 function makeMedievalPreview(id){
  const c=document.createElement('canvas');c.width=94;c.height=94;c.className='medievalPreview';
@@ -2185,6 +2202,7 @@ function requireGoldLeaves(cost,returnScreen){
 }
 function refreshGoldUI(){
  const gold=save.goldLeaves||0,n=formatLeafCount(gold);
+ $('homeLeaves').textContent=formatLeafCount(save.scrap);
  for(const id of ['homeGold','shopGold','goldShopCount','cosmeticGold','goldFailCount']){
   const node=$(id);if(node)node.textContent=n;
  }
@@ -3236,12 +3254,25 @@ function completeWave(){
    bbSetTimeout(()=>{if(game===g&&!g.over&&g.intermission&&!gameScreenVisible('upgrade'))openUpgrade(true)},420);
  }
 }
+const stickBugDebut=41;
+const stickBugBrace=.48,stickBugSweep=.22,stickBugRecover=.36;
+const storyRegularKinds=['ant','ant','spider','spider','wasp','wasp','stink','stink','beetle','mosquito','mosquito','mosquito'];
+const storyLaterKinds=[...storyRegularKinds,'stickBug'];
 function spawnEnemy(type='normal', forcedKind=null, bossSlot=0){
  const side=Math.floor(Math.random()*4),m=42;let x,y;
  if(side===0){x=-m;y=Math.random()*H}else if(side===1){x=W+m;y=Math.random()*H}else if(side===2){x=Math.random()*W;y=-m}else{x=Math.random()*W;y=H+m}
  const w=game.wave, boss=type==='boss';
- let kinds=game.mode==='endless'?['mosquito']:game.mode==='gold'?['ant','beetle','spider','wasp','stink','mosquito'] :w<5?['ant','ant','ant','ant','ant','ant','ant','ant','ant','ant','ant','mosquito','mosquito','mosquito','mosquito','mosquito','mosquito','mosquito','mosquito','beetle']:w<11?['ant','ant','wasp','wasp','beetle','mosquito','mosquito','mosquito','mosquito']:w<16?['ant','ant','wasp','wasp','stink','stink','beetle','mosquito','mosquito','mosquito','mosquito']:['ant','ant','spider','spider','wasp','wasp','stink','stink','beetle','mosquito','mosquito','mosquito','mosquito'];
+ const kinds=game.mode==='endless'?['mosquito']
+  :game.mode==='gold'?['ant','beetle','spider','wasp','stink','mosquito']
+  :w<5?['ant','ant','ant','ant','ant','ant','ant','ant','ant','ant','ant','mosquito','mosquito','mosquito','mosquito','mosquito','mosquito','mosquito','mosquito','beetle']
+  :w<11?['ant','ant','wasp','wasp','beetle','mosquito','mosquito','mosquito','mosquito']
+  :w<16?['ant','ant','wasp','wasp','stink','stink','beetle','mosquito','mosquito','mosquito','mosquito']
+  :w>stickBugDebut?storyLaterKinds:storyRegularKinds;
  let k=boss?(forcedKind||bossKindFor(w)):(forcedKind||kinds[Math.floor(Math.random()*kinds.length)]);
+ if(!boss&&game.mode==='story'&&w===stickBugDebut&&!game.stickBugDebuted){
+   game.stickBugDebuted=true;
+   k='stickBug';
+ }
  if(!boss&&game.mode!=='endless'&&game.mode!=='gold'){
    game.normalSpawned=game.normalSpawned||0;
    if(!forcedKind&&k==='mosquito'&&game.normalSpawned<5){
@@ -3259,6 +3290,7 @@ function spawnEnemy(type='normal', forcedKind=null, bossSlot=0){
  if(k==='spider'){baseHp*=1.05;sp*=.92;r*=1.05}
  if(k==='wasp'){baseHp*=.85;sp*=1.12;r*=.92}
  if(k==='stink'){baseHp*=1.35;sp*=.72;r*=1.08}
+ if(k==='stickBug'){baseHp*=1.08;sp*=.86;r=15.5}
  if(game.mode==='gold'&&!boss){baseHp*=1.80;sp*=1.25;damage*=1.45} // v19.0.83 — Gold Waves only: slightly tougher/faster regular enemies; damage unchanged
  if(boss){
    const duo=bossKindsFor(w).length>1;
@@ -3299,7 +3331,7 @@ function spawnEnemy(type='normal', forcedKind=null, bossSlot=0){
  if(boss&&k==='moleCricket')e.shotCd=4.8+Math.random()*1.2;
  if(boss&&k==='cicada')e.lightningCd=2.2+Math.random()*1.8; // v19.0.112 — independent low-cost ground lightning timer
  if(boss){const slots=bossKindsFor(w).length;e.x=slots>1?(bossSlot===0?W*.34:W*.66):W/2;e.y=-e.r-18;e.enterX=e.x;e.enterY=Math.max(125,H*.20)}
- gardenDiscover('enemy:'+k);
+ if(k!=='stickBug')gardenDiscover('enemy:'+k);
  game.enemies.push(e);
  if(boss){game.bosses=game.bosses||[];game.bosses.push(e);game.boss=e;$('bossbar').style.display='block';bossMusicStart()}
  return e;
@@ -3565,6 +3597,48 @@ function goldBossMechanics(e,dt){
  else if(k==='goldEmperor'){e.goldCd=1.45;e.goldPhase=(e.goldPhase||0)+1;if(e.goldPhase%2){for(let i=0;i<10;i++)shot(i*Math.PI/5+e.goldPhase*.11,180,dam)}else{for(let i=-2;i<=2;i++)shot(aim+i*.15,260,dam+2)}}
 }
 
+function moveStickBug(e,p,dx,dy,d,slow,dt){
+ // Spawn starts beyond the arena edge. Record the discovery when the bug enters play.
+ if(!e.stickSeen&&e.x+e.r*.4>=0&&e.x-e.r*.4<=W&&e.y+e.r*.4>=0&&e.y-e.r*.4<=H){
+   e.stickSeen=true;
+   gardenDiscover('enemy:stickBug');
+ }
+ e.cool-=dt;
+ const before=e.stateT;
+ e.stateT-=dt;
+ if(e.state==='stickBrace'){
+   if(e.stateT<=0){e.state='stickSweep';e.stateT=stickBugSweep;}
+   return;
+ }
+ if(e.state==='stickSweep'){
+   // Check the angle swept by the front legs this tick, including the player's radius.
+   if(!e.stickHit&&d<=e.r*2.75+p.r*.65){
+     const angle=Math.atan2(dy,dx)-e.stickAngle;
+     const offset=Math.abs(Math.atan2(Math.sin(angle),Math.cos(angle)));
+     const tolerance=Math.min(.47,p.r/d);
+     const outer=.12+.94*Math.max(0,before)/stickBugSweep;
+     const inner=.12+.94*Math.max(0,e.stateT)/stickBugSweep;
+     if(offset>=inner-tolerance&&offset<=outer+tolerance){
+       e.stickHit=true;
+       hurtPlayer(8+game.wave*.19);
+     }
+   }
+   if(e.stateT<=0){e.state='stickRecover';e.stateT=stickBugRecover;}
+   return;
+ }
+ if(e.state==='stickRecover'){
+   if(e.stateT<=0){e.state='chase';e.cool=1.6;}
+   return;
+ }
+ if(e.cool<=0&&d<=e.r*2.75+p.r*.4){
+   e.stickAngle=Math.atan2(dy,dx);
+   e.stickHit=false;
+   e.state='stickBrace';e.stateT=stickBugBrace;
+   return;
+ }
+ const distance=Math.min(d,e.speed*slow*dt);
+ e.x+=dx/d*distance;e.y+=dy/d*distance;
+}
 function enemyMove(e,dt){
  const p=game.p,t=game.time;
  if(game.mode==='gold'&&game.wave===50&&e&&e.goldPhase===2)return;
@@ -3587,6 +3661,10 @@ function enemyMove(e,dt){
    if(d2>.01){const inv=1/Math.sqrt(d2);e.x+=mdx*inv*e.speed*slow*dt;e.y+=mdy*inv*e.speed*slow*dt}return
  }
  let d=Math.hypot(dx,dy)||1;
+ if(e.kind==='stickBug'){
+   moveStickBug(e,p,dx,dy,d,slow,dt);
+   return;
+ }
  if(e.boss&&(e.invuln||0)>0){
    e.invuln=Math.max(0,e.invuln-dt);
    const tx=e.enterX||W/2,ty=e.enterY||H*.20,ex=tx-e.x,ey=ty-e.y,ed=Math.hypot(ex,ey)||1;
@@ -3605,18 +3683,20 @@ function enemyMove(e,dt){
      const lx=Math.max(42,Math.min(W-42,nearPlayer?p.x+(Math.random()-.5)*250:42+Math.random()*Math.max(1,W-84)));
      const ly=Math.max(112,Math.min(H-45,nearPlayer?p.y+(Math.random()-.5)*220:112+Math.random()*Math.max(1,H-157)));
      game.fx.push({x:lx,y:ly,vx:0,vy:0,life:.92,maxLife:.92,r:31,lightningStrike:true,damage:10+game.wave*.15,struck:false,seed:Math.random()*6.283});
+     markStoryBossAttack(e);
      e.lightningCd=2.35+Math.random()*2.15;
    }
  }
  // Mole Thing fully disappears underground, then pops up exactly at the crack after a 2-second warning.
  if(e.boss&&e.kind==='moleCricket'&&e.state==='burrowWait'){
-   if(e.stateT<=0){e.x=e.burrowX;e.y=e.burrowY;e.state='chase';e.stateT=0;e.cool=.28;burst(e.x,e.y,10,.48,'#8b6a45')}
+   if(e.stateT<=0){e.x=e.burrowX;e.y=e.burrowY;e.state='chase';e.stateT=0;e.cool=.28;burst(e.x,e.y,10,.48,'#8b6a45');markStoryBossAttack(e,.38)}
    else return;
  }
  if(!e.boss&&e.evo>0&&e.shotCd<=0){e.shotCd=Math.max(1.45,3.7-e.evo*.35)+Math.random()*1.2;let dd=Math.hypot(dx,dy)||1,spd=120+e.evo*18;if(e.kind==='ant'||e.kind==='spider')game.fx.push({x:e.x,y:e.y,vx:dx/dd*spd,vy:dy/dd*spd,life:2.8,r:4,sting:true,venom:true,damage:4+e.evo*2});else if(e.kind==='wasp'||e.kind==='stink')game.fx.push({x:e.x,y:e.y,vx:dx/dd*(spd+35),vy:dy/dd*(spd+35),life:2.5,r:4,sting:true,damage:5+e.evo*2})}
  if(e.boss&&e.kind==='weevil'&&e.state==='weevilWindup'){
    if(e.stateT<=0){
      e.state='weevilRecover';e.stateT=.34;
+     markStoryBossAttack(e);
      for(let i=-2;i<=2;i++){
        let px=Math.max(35,Math.min(W-35,e.weevilAimX+i*48)),py=Math.max(105,Math.min(H-40,e.weevilAimY+(i%2)*45));
        bossHazard(px,py,22.5,2.1,'thorn',(10+game.wave*.16)); // v19.0.157 — Thorn Weevil eruption damage doubled
@@ -3637,6 +3717,7 @@ function enemyMove(e,dt){
        bossHazard(cx+Math.cos(ang)*dist,cy+Math.sin(ang)*dist,23.5,4.2,'webline',(8+game.wave*.14)*1.5); // v19.0.159 — Old Webber web damage tripled
      }
      e.state='chase';e.cool=.65;burst(e.x,e.y,4,.2,'#b495c7');
+     markStoryBossAttack(e,.38);
    }
    return;
  }
@@ -3677,6 +3758,7 @@ function enemyMove(e,dt){
      game.fx.push({x:e.x,y:e.y,vx:Math.cos(ca)*(veryClose?610:540),vy:Math.sin(ca)*(veryClose?610:540),life:1.15,r:4.2,sting:true,damage:8+game.wave*.12});
      e.closeStrikeCd=veryClose?.48:.68;
      burst(e.x+Math.cos(ca)*e.r*.55,e.y+Math.sin(ca)*e.r*.55,2,.10,'#b9f3eb');
+     markStoryBossAttack(e,.2);
    }
  }
  if(e.boss&&e.kind==='centipede'&&e.state==='centiRun'){
@@ -3743,6 +3825,7 @@ function enemyMove(e,dt){
    e.webCd=(e.webCd||0)-dt*duoBossRate;
    if(e.cloudCd<=0){
      e.cloudCd=bossSecondFight(game.wave)?1.65:2.25;
+     markStoryBossAttack(e,.42);
      toxicCloud(e.x,e.y,bossSecondFight(game.wave)?62:52,2.2,7+game.wave*.16);
      // Venom Queen projectiles are always purple, visually distinct from Hornet stingers.
      const count=bossSecondFight(game.wave)?9:6,spd=bossSecondFight(game.wave)?180:150;
@@ -3758,7 +3841,7 @@ function enemyMove(e,dt){
    const aim=Math.atan2(dy,dx);
    const shoot=(a,spd,damage=7+game.wave*.19,venom=false,r=4.5)=>game.fx.push({x:e.x,y:e.y,vx:Math.cos(a)*spd,vy:Math.sin(a)*spd,life:2.7,r,sting:true,venom,damage});
    if(e.kind==='stagBeetle'){e.shotCd=2.5;e.state='dash';e.stateT=.72;e.vx=Math.cos(aim)*285;e.vy=Math.sin(aim)*285;}
-   else if(e.kind==='moleCricket'){e.shotCd=5.8+Math.random()*1.0;const digX=e.x,digY=e.y;e.burrowX=Math.max(45,Math.min(W-45,p.x));e.burrowY=Math.max(120,Math.min(H-55,p.y));e.state='burrowWait';e.stateT=2.0;game.fx.push({x:digX,y:digY,vx:0,vy:0,life:1.65,maxLife:1.65,r:29,earthCrack:true,seed:Math.random()*6.283});game.fx.push({x:e.burrowX,y:e.burrowY,vx:0,vy:0,life:3.0,maxLife:3.0,r:32,earthCrack:true,seed:Math.random()*6.283});}
+   else if(e.kind==='moleCricket'){e.shotCd=5.8+Math.random()*1.0;const digX=e.x,digY=e.y;e.burrowX=Math.max(45,Math.min(W-45,p.x));e.burrowY=Math.max(120,Math.min(H-55,p.y));e.state='burrowWait';e.stateT=2.0;game.fx.push({x:digX,y:digY,vx:0,vy:0,life:1.65,maxLife:1.65,r:29,earthCrack:true,seed:Math.random()*6.283});game.fx.push({x:e.burrowX,y:e.burrowY,vx:0,vy:0,life:3.0,maxLife:3.0,r:32,earthCrack:true,burrowExit:true,seed:Math.random()*6.283});}
    else if(e.kind==='dragonflyBoss'){e.shotCd=999;e.state='skyExit';e.stateT=0;e.skyExitDir=e.x<W/2?-1:1;const exitSpeed=Math.max(360,e.speed*3.6);e.vx=e.skyExitDir*exitSpeed;e.vy=Math.max(-80,Math.min(80,(p.y-e.y)*.20));}
    else if(e.kind==='centipede'){e.shotCd=2.55;e.state='centiRun';e.stateT=1.32;}
    else if(e.kind==='earwig'){
@@ -3806,6 +3889,7 @@ function enemyMove(e,dt){
    }
    else if(e.kind==='mothBoss'){
      e.shotCd=2.7;bossHazard(p.x,p.y,92,2.25,'dark',8+game.wave*.14);
+     game.fx[game.fx.length-1].windAngle=aim;
      for(let i=0;i<6;i++)shoot(i*6.283/6+t*.35,100,8+game.wave*.15,true,7);
      if(Math.random()<.46){
        let gx=p.x-e.x,gy=p.y-e.y,gd=Math.hypot(gx,gy)||1;
@@ -3831,14 +3915,23 @@ function enemyMove(e,dt){
    }
    else if(e.kind==='tarantula'){e.shotCd=2.9;e.state='webberWindup';e.stateT=.58;e.webberAim=aim+Math.PI/2;e.webberX=p.x;e.webberY=p.y;} // v19.0.159 — web wall used a little more frequently
    else if(e.kind==='rootBorer'){
-     e.shotCd=2.45;for(let i=0;i<5;i++){let q=(i+1)/5,bx=e.x+(p.x-e.x)*q,by=e.y+(p.y-e.y)*q;bossHazard(bx,by,36,1.7+i*.10,'root',(11+game.wave*.17)*.70)}}
+     e.shotCd=2.45;
+     for(let i=0;i<5;i++){
+       const q=(i+1)/5;
+       bossHazard(e.x+(p.x-e.x)*q,e.y+(p.y-e.y)*q,36,1.7+i*.10,'root',(11+game.wave*.17)*.70);
+       game.fx[game.fx.length-1].rootAngle=aim;
+     }
+   }
    else if(e.kind==='sporeBeetle'){
      e.shotCd=2.55;
+     const first=game.fx.length;
      for(let i=0;i<5;i++){let a=i*6.283/5+t*.25,rr=72;bossHazard(e.x+Math.cos(a)*rr,e.y+Math.sin(a)*rr,31,7.3,'spore',(10+game.wave*.16)*.5)}
      bossRing(e,8,105,(8+game.wave*.14)*.5,t*.2,'spore');
+     for(let i=first;i<game.fx.length;i++)game.fx[i].fungusBoss='sporeBeetle';
    }
    else if(e.kind==='gardenHeart'){
     e.shotCd=1.85;
+    const first=game.fx.length;
     bossRing(e,12,165,(10+game.wave*.18)*1.30,t*.12,'spore'); // v19.0.171 — Spore Behemoth projectile damage +30%
     if(Math.random()<.7){
       const aim=Math.atan2(p.y-e.y,p.x-e.x),fanDamage=(12+game.wave*.18)*1.30; // v19.0.171 — +30%
@@ -3848,7 +3941,9 @@ function enemyMove(e,dt){
       }
       bossHazard(W-p.x,Math.max(110,H-p.y),58,2.5,'spore',(11+game.wave*.16)*1.30); // v19.0.171 — +30%
     }
+    for(let i=first;i<game.fx.length;i++)game.fx[i].fungusBoss='gardenHeart';
   }
+  if(e.shotCd>0&&e.state!=='burrowWait'&&e.state!=='weevilWindup'&&e.state!=='webberWindup')markStoryBossAttack(e,.36);
  }
  if(e.boss&&e.kind!=='gardenHeart'){
    e.addCd-=dt;
@@ -4361,12 +4456,29 @@ function setHudDisabled(el,key,on){if(HUD_CACHE[key]!==on||el.disabled!==on){HUD
 function updateHud(force=true,now=performance.now()){
  if(!force&&now-(HUD_CACHE.lastPaint||0)<40)return;HUD_CACHE.lastPaint=now;
  const p=game.p,g=game,active=boostActive();
+ const gardenHud=g.mode==='story'||g.mode==='endless';
+ if(HUD_CACHE.gardenHud!==gardenHud){HUD_CACHE.gardenHud=gardenHud;document.body.dataset.bbGardenHud=String(gardenHud)}
  setHudText('hp',Math.max(0,Math.ceil(p.hp)));setHudText('maxhp',Math.ceil(p.maxHp));setHudText('waveLabel',g.mode==='gold'?'WAVE':(g.wave===100?'FINAL WAVE':'WAVE'));setHudText('wave',(g.mode!=='gold'&&g.wave===100)?'':g.wave);
  const wavePill=hudNode('wave').parentElement,waveDouble=g.wave>=10&&g.wave<100,waveTriple=g.wave>=100;setHudClass(wavePill,'waveDouble','waveDouble',waveDouble);setHudClass(wavePill,'waveTriple','waveTriple',waveTriple);const storyBossWave=g.mode==='story'&&g.wave%5===0&&g.wave!==100&&!!g.boss;setHudClass(wavePill,'storyBossWave','storyBossWave',storyBossWave);
  const endless=g.mode==='endless',coinPill=hudNode('coins').parentElement,coinVis=g.mode==='gold'?'hidden':'';if(HUD_CACHE.coinVis!==coinVis){HUD_CACHE.coinVis=coinVis;coinPill.style.visibility=coinVis}
  const currencyIcon=hudNode('hudCurrencyIcon');if(currencyIcon){const iconClass=endless?'mosquitoCounterIcon':'leafCurrencyIcon bbLeafIcon';if(HUD_CACHE.currencyIconClass!==iconClass){HUD_CACHE.currencyIconClass=iconClass;currencyIcon.className=iconClass}}
  setHudText('coins',endless?(p.kills||0):formatLeafCount(g.coins||0));setHudText('dmg',Math.round(p.damage*(active?2:1)));setHudText('waveProgress',(g.mode==='gold'||g.wave===100)?'':(endless?'':(g.wave%5===0?(g.boss?' BOSS':' CLEAR'):'')));
- const b=hudNode('boostBtn');if(b){const healthMode=endless,ba=healthMode?endlessHealthActive():active,left=ba?Math.max(0,(healthMode?g.endlessHealthUntil:g.boostUntil)-g.time):0,charges=g.endlessHealthCharge||0,disabled=healthMode?!ba&&charges<=0:!ba&&(g.coins||0)<boostCost(),html=healthMode?(ba?`♥ HEALTH<small>${left.toFixed(1)}s</small>`:`♥ HEALTH<small>x${charges} / 3</small>`):(ba?`⚡ BOOST<small>${left.toFixed(1)}s</small>`:`⚡ BOOST<small>${boostCost()} LEAVES</small>`);setHudClass(b,'boostActive','active',ba);setHudDisabled(b,'boostDisabled',disabled);if(HUD_CACHE.boostHtml!==html){HUD_CACHE.boostHtml=html;b.innerHTML=html;b.setAttribute('aria-label',healthMode?'Use health boost':'Use attack boost')}}
+ const b=hudNode('boostBtn');
+ if(b){
+   const ba=endless?endlessHealthActive():active,cost=boostCost(),charges=g.endlessHealthCharge||0;
+   const seconds=ba?Math.max(0,(endless?g.endlessHealthUntil:g.boostUntil)-g.time).toFixed(1)+'s':'';
+   const detail=ba?seconds:endless?`x${charges} / 3`:`${cost} Leaves`;
+   const icon=endless?'bbHeartIcon':'bbBoltIcon',label=endless?'HEALTH':'BOOST';
+   const html=gardenHud
+     ?`<span class="bbBoostCaption"><span class="bbIcon ${icon}" aria-hidden="true"></span>${label}</span><small>${!ba&&!endless?`<span class="leafCurrencyIcon bbLeafIcon" aria-hidden="true"></span>${cost}`:detail}</small>`
+     :`⚡ BOOST<small>${ba?seconds:`${cost} LEAVES`}</small>`;
+   setHudClass(b,'boostActive','active',ba);
+   setHudDisabled(b,'boostDisabled',!ba&&(endless?charges<=0:(g.coins||0)<cost));
+   if(HUD_CACHE.boostHtml!==html){
+     HUD_CACHE.boostHtml=html;b.innerHTML=html;
+     b.setAttribute('aria-label',gardenHud?`${ba?'Active':'Use'} ${endless?'health':'attack'} boost, ${detail}`:'Use attack boost');
+   }
+ }
  const et=hudNode('endlessTripleBtn');if(et){const ta=endlessFiveActive(),left=ta?Math.max(0,g.endlessTripleUntil-g.time):0,charges=g.endlessTripleCharge||0,html=ta?`2x ATTACK BOOST<small>${left.toFixed(1)}s</small>`:`2x ATTACK BOOST<small>x${charges} / 3</small>`;setHudClass(et,'tripleHidden','hidden',!endless);setHudClass(et,'tripleActive','active',ta);setHudDisabled(et,'tripleDisabled',!ta&&charges<=0);if(HUD_CACHE.tripleHtml!==html){HUD_CACHE.tripleHtml=html;et.innerHTML=html}}
  const er=hudNode('endlessRepelBtn');if(er){const ra=endlessRepelActive(),left=ra?Math.max(0,g.endlessRepelUntil-g.time):0,charges=g.endlessRepelCharge||0,html=ra?`REPELLENT<small>${left.toFixed(1)}s</small>`:`REPELLENT<small>x${charges} / 3</small>`;setHudClass(er,'repelHidden','hidden',!endless);setHudClass(er,'repelActive','active',ra);setHudDisabled(er,'repelDisabled',!ra&&charges<=0);if(HUD_CACHE.repelHtml!==html){HUD_CACHE.repelHtml=html;er.innerHTML=html}}
 }
@@ -5028,9 +5140,39 @@ function drawGoldUnknownBossCore(e){
  }
  X.restore();
 }
-function drawCicadaRings(r,t){
- X.strokeStyle='#d9ed9c';X.lineWidth=3;
- for(let k=1;k<=2;k++){X.beginPath();X.arc(0,0,r*(1.05+k*.18)+Math.sin(t*9)*2,0,6.28);X.stroke()}
+const storyBossPoses=new WeakMap();
+const storyWindups={telegraph:.42,mantisWindup:.28,pinchWindup:.58,weevilWindup:.56,webberWindup:.58};
+const poisedShotKinds=new Set(['stagBeetle','moleCricket','bigBloodSucker','dragonflyBoss','centipede','cicada',
+ 'bombardier','mothBoss','waterStrider','rootBorer','sporeBeetle','gardenHeart']);
+function storyBossPoseFor(e){
+ let pose=storyBossPoses.get(e);
+ if(!pose){pose={release:0,until:0,wind:0,strike:0,pinch:0,turn:0,now:game.time};storyBossPoses.set(e,pose);}
+ return pose;
+}
+function markStoryBossAttack(e,length=.32){
+ if(game.mode!=='story')return;
+ const pose=storyBossPoseFor(e);
+ pose.release=game.time;
+ pose.until=game.time+length;
+}
+function readStoryBossPose(e){
+ if(game.mode!=='story'||!e.boss||e.dying||e.invuln>0)return;
+ const pose=storyBossPoseFor(e),now=game.time,state=e.state;
+ const windup=storyWindups[state];
+ const timer=e.kind==='queenSpider'?e.cloudCd:poisedShotKinds.has(e.kind)?e.shotCd:Infinity;
+ pose.wind=windup?Math.min(1,Math.max(0,1-(e.stateT??windup)/windup)):state==='chase'?Math.max(0,Math.min(1,1-(timer??Infinity)/.34)):0;
+ const committed=state==='dash'||state==='pinchStrike'||state==='centiRun'||state==='skyDash';
+ pose.strike=committed?1:pose.until>now?Math.min(1,(pose.until-now)/(pose.until-pose.release)):0;
+ pose.pinch=state==='pinchStrike'?Math.min(1,Math.max(0,(.22-(e.stateT??0))/.07)):0;
+ if(e.kind==='hornet'){
+   if(state==='dash')pose.turn=Math.PI;
+   else if(state==='telegraph'){
+     const twist=Math.min(1,pose.wind*1.25);
+     pose.turn=Math.PI*twist*twist*(3-2*twist);
+   }else pose.turn=Math.max(0,pose.turn-Math.PI*Math.max(0,now-pose.now)/.24);
+ }
+ pose.now=now;
+ return pose;
 }
 function drawEnemy(e, simpleEffects=DESKTOP_PERF_RENDER||lowStoryFx(), lateStoryFight=false){
  if(game&&game.mode==='gold'&&e){
@@ -5052,8 +5194,12 @@ function drawEnemy(e, simpleEffects=DESKTOP_PERF_RENDER||lowStoryFx(), lateStory
    dx=e.webberX-e.x;dy=e.webberY-e.y;
  }
  X.save();X.translate(e.x,e.y+(e.kind==='centipede'?Math.sin(t*10)*.25:Math.sin(t*8)*1.2));
- const heading=Math.atan2(dy,dx);
- X.rotate(heading+Math.PI/2+(e.kind==='centipede'?Math.sin(t*7)*.008:Math.sin(t*5)*.025));
+ const stick=e.kind==='stickBug';
+ const stickBeat=state==='stickBrace'?stickBugBrace:state==='stickSweep'?stickBugSweep:state==='stickRecover'?stickBugRecover:0;
+ const heading=stick&&stickBeat?e.stickAngle:Math.atan2(dy,dx);
+ const attackPose=e.boss?readStoryBossPose(e):null;
+ const facing=heading+Math.PI/2+(stick&&stickBeat?0:e.kind==='centipede'?Math.sin(t*7)*.008:Math.sin(t*5)*.025);
+ X.rotate(attackPose?.turn?facing+attackPose.turn:facing);
  if(lateStoryFight&&!simpleEffects&&!e.dying){
    X.fillStyle='#07100940';X.beginPath();X.ellipse(0,r*.40,r*.78,r*.33,0,0,6.283);X.fill();
  }
@@ -5067,13 +5213,12 @@ function drawEnemy(e, simpleEffects=DESKTOP_PERF_RENDER||lowStoryFx(), lateStory
  if(game.mode!=='gold'){
    const sprites=window.BBRoundedSprites;
    X.save();
-   const phase=sprites.poseEnemy?.(X,e,heading,FRAME_NOW,t*13)??t*13;
+   const phase=stick&&stickBeat?t*13:(sprites.poseEnemy?.(X,e,heading,FRAME_NOW,t*13)??t*13);
    const painted=e.boss
-     ?sprites.boss(X,e.kind,r,game.wave===90||game.wave===95,phase)
-     :sprites.regular(X,e.kind,r,!e.isBoss&&medievalBundleOwned(),phase);
+     ?sprites.boss(X,e.kind,r,game.wave===90||game.wave===95,phase,attackPose)
+     :sprites.regular(X,e.kind,r,!e.isBoss&&medievalBundleOwned(),phase,state,stickBeat?1-e.stateT/stickBeat:0);
    X.restore();
    if(painted){
-     if(e.kind==='cicada'&&e.boss)drawCicadaRings(r,t);
      X.restore();return;
    }
  }
@@ -5594,7 +5739,6 @@ function drawEnemy(e, simpleEffects=DESKTOP_PERF_RENDER||lowStoryFx(), lateStory
    
    
    
-   if(e.kind==='cicada')drawCicadaRings(rr,t);
    
    
    
@@ -5835,6 +5979,208 @@ function drawGoldRevealGlitch(age){
  X.restore();
 }
 const playerDrawPoses=new WeakMap();
+let moleBurrowPaths;
+function drawMoleBurrow(f){
+ const age=(f.maxLife||3)-f.life,fade=Math.min(1,Math.max(0,f.life/.55));
+ const exiting=f.burrowExit??f.maxLife===3;
+ const widening=exiting?Math.min(1,Math.max(0,(age-1.18)/.82)):Math.min(1,Math.max(0,age/.19));
+ const swell=widening*widening*(3-2*widening);
+ const opening=exiting?.17+.83*swell:.42+.58*swell;
+ const size=(f.r||32)/32,grow=Math.min(1,Math.max(0,age/(exiting?.52:.16)));
+ const paths=moleBurrowPaths??={
+   dirt:new Path2D('M-25 -4Q-26 -9 -19 -11L-15 -15 -7 -14 -1 -17 9 -15 15 -14 18 -10 24 -9 26 -4 29 1 23 6 22 10 12 12 6 15 -1 13 -9 15 -13 10 -19 10 -23 6 -27 4Z'),
+   mouth:new Path2D('M-21 -1Q-22 -8 -14 -10L-9 -12 -1 -11 5 -13 12 -10 17 -10 22 -4 23 1 18 6 12 8 4 9 -3 11 -11 8 -16 7 -17 4Z'),
+   edge:new Path2D('M-22 -5 -16 -10 -10 -11 -8 -13 -1 -12 5 -14 13 -11 18 -10 23 -5 M-18 7 -11 10 -3 12 4 10 12 9 18 7'),
+   cracks:new Path2D('M-8 -4 -13 -9 -20 -12 -23 -21 M-20 -12 -28 -12 -31 -17 M7 -6 13 -14 19 -16 22 -23 M13 -14 10 -20 M12 2 20 -1 25 2 35 0 M25 2 31 8 M8 7 11 15 20 19 22 25 M11 15 7 21 M-9 6 -15 13 -22 14 -27 21 M-15 13 -20 20 M-15 1 -23 1 -27 5 -34 4'),
+   stones:new Path2D('M-24 -8 -21 -11 -17 -10 -16 -7 -21 -6Z M15 -13 20 -15 24 -13 23 -10 18 -9Z M-14 13 -9 12 -6 16 -10 18 -15 16Z M21 6 25 4 28 7 25 10 22 9Z'),
+ };
+ X.save();X.translate(f.x,f.y);X.rotate(Math.sin(f.seed||0)*.48);X.scale(size,size);
+ X.save();X.scale(grow,grow);
+ X.globalAlpha=fade;X.strokeStyle='#3c2b25';X.lineWidth=exiting?1.25+swell*1.25:2.3;
+ X.lineJoin='round';X.lineCap='round';X.stroke(paths.cracks);X.restore();
+ X.globalAlpha=fade*(.62+swell*.38);
+ X.scale(.60+opening*.40,.36+opening*.64);
+ X.fillStyle='#806045';X.fill(paths.dirt);
+ X.fillStyle='#291e1b';X.fill(paths.mouth);
+ X.strokeStyle='#ba9264';X.lineWidth=1.8;X.stroke(paths.edge);
+ X.fillStyle='#a17b55';X.fill(paths.stones);
+ X.restore();
+}
+// Bombardier and Dusk Moth art in local coordinates. Paths are reused for every draw.
+const bombardierPoolArt={
+ rim:new Path2D('M -37 4 Q -39 -5 -32 -12 L -29 -18 Q -21 -20 -18 -27 Q -13 -33 -5 -31 L 1 -35 Q 8 -38 13 -30 L 23 -28 Q 30 -27 31 -17 L 36 -10 Q 40 -4 35 3 L 37 10 Q 39 17 29 20 L 22 22 Q 20 31 13 32 L 4 31 Q -3 38 -11 32 L -18 28 Q -28 30 -30 20 L -35 16 Q -41 12 -37 4 Z'),
+ molten:new Path2D('M -33 4 Q -34 -3 -26 -12 Q -23 -17 -17 -18 Q -14 -28 -5 -26 L 3 -31 Q 9 -31 12 -25 L 23 -23 Q 26 -21 27 -14 L 31 -7 Q 34 -2 30 4 L 33 12 Q 31 16 23 16 Q 19 17 17 25 Q 12 30 3 26 Q -5 32 -13 26 L -18 22 Q -26 25 -26 15 Q -34 13 -33 4 Z'),
+ heat:new Path2D('M -30 1 Q -25 -8 -16 -11 Q -11 -23 1 -21 Q 12 -30 21 -19 Q 17 -21 13 -17 Q 12 -9 21 -9 Q 29 -11 29 -3 Q 22 -5 18 2 Q 15 8 7 6 Q 0 4 -4 12 Q -10 23 -21 17 Q -24 15 -23 10 Q -27 8 -30 1 Z M -5 23 Q 1 15 8 18 Q 13 20 19 16 Q 15 26 5 24 Q -1 28 -5 23 Z'),
+ ledge:new Path2D('M -28 -8 Q -23 -13 -17 -13 Q -11 -23 -3 -22 M 16 -23 Q 22 -24 25 -16 M -29 12 Q -24 12 -23 19 M 21 17 Q 27 12 30 13'),
+};
+const bombardierBubbleSites=[[-17,-4,4.2],[12,-16,3.3],[12,12,4.6],[-8,20,3.1]];
+
+function drawBombardierPool(f,ctx=X){
+ const age=f.maxLife-f.life,fade=Math.min(1,Math.max(0,f.life/.48));
+ const scale=f.r/38,seed=f.spraySeed||0;
+ ctx.save();ctx.translate(f.x,f.y);ctx.rotate((f.sprayAngle||0)+Math.PI/2);ctx.scale(scale,scale);
+ ctx.globalAlpha=.88*fade;ctx.fillStyle='#32171c';ctx.fill(bombardierPoolArt.rim);
+ ctx.globalAlpha=.96*fade;ctx.fillStyle='#a93d1e';ctx.fill(bombardierPoolArt.molten);
+ ctx.globalAlpha=(.58+.22*Math.sin(age*3+seed))*fade;
+ ctx.fillStyle='#ff8528';ctx.fill(bombardierPoolArt.heat);
+ ctx.globalAlpha=.72*fade;ctx.strokeStyle='#ffc45a';ctx.lineWidth=1.55;
+ ctx.lineCap='round';ctx.stroke(bombardierPoolArt.ledge);
+ for(let i=0;i<bombardierBubbleSites.length;i++){
+   const [x,y,r]=bombardierBubbleSites[i],phase=(age*(.84+i*.06)+i*.31+seed*.13)%1;
+   const strength=Math.sin(phase*Math.PI),radius=.7+r*phase;
+   ctx.globalAlpha=fade*strength;ctx.fillStyle='#71261e';ctx.beginPath();
+   ctx.ellipse(x,y,radius,radius*.7,0,0,6.283);ctx.fill();
+   ctx.strokeStyle='#ffce68';ctx.lineWidth=1.45;ctx.beginPath();
+   ctx.ellipse(x,y,radius,radius*.72,0,3.75,5.66);ctx.stroke();
+ }
+ ctx.restore();
+}
+
+const bombardierBoltArt={
+ tail:new Path2D('M -26 -3 Q -14 -1 -6 -5 Q -2 -9 4 -5 Q 10 -1 5 4 Q 0 8 -6 5 Q -16 5 -22 7 L -14 2 Z'),
+ streak:new Path2D('M -22 -5 Q -14 -4 -6 -4 Q -11 0 -17 0 Z M -17 8 Q -12 4 -4 4 Q -8 7 -17 8 Z'),
+ glow:new Path2D('M -15 -1 Q -7 -2 -3 -4 Q 2 -7 6 -3 Q 9 1 4 4 Q -1 6 -5 3 Z'),
+ core:new Path2D('M -6 0 Q -2 -1 0 -3 Q 4 -5 6 -2 Q 7 1 4 3 Q 0 4 -6 0 Z'),
+};
+
+function drawBombardierBolt(f,ctx=X){
+ const scale=f.r/6.5,alpha=ctx.globalAlpha;
+ ctx.save();ctx.translate(f.x,f.y);ctx.rotate(Math.atan2(f.vy,f.vx));ctx.scale(scale,scale);
+ ctx.globalAlpha=alpha*.86;ctx.fillStyle='#923022';ctx.fill(bombardierBoltArt.tail);
+ ctx.globalAlpha=alpha*.77;ctx.fillStyle='#ec6b28';ctx.fill(bombardierBoltArt.streak);
+ ctx.globalAlpha=alpha;ctx.fillStyle='#ff9b31';ctx.fill(bombardierBoltArt.glow);
+ ctx.fillStyle='#fff0ad';ctx.fill(bombardierBoltArt.core);ctx.restore();
+}
+
+const mothWindArt={
+ ground:new Path2D('M -88 -26 Q -69 -55 -42 -55 Q -23 -76 -3 -69 Q 34 -83 68 -53 Q 77 -45 79 -36 Q 77 -45 52 -46 Q 86 -29 87 -7 Q 100 16 76 43 Q 68 56 42 65 Q 17 79 -8 71 Q -28 83 -51 62 Q -76 50 -85 29 Q -95 8 -81 -8 Q -92 -4 -88 -26 Z'),
+ ribbons:new Path2D('M -86 -20 C -53 -51 -28 -42 -8 -54 S 42 -71 65 -53 Q 73 -47 65 -38 Q 68 -49 47 -50 Q 20 -51 -6 -40 Q -42 -22 -86 -20 Z M -90 10 Q -65 1 -42 -18 Q -23 -31 2 -26 Q 22 -22 42 -32 Q 64 -44 80 -27 Q 88 -18 80 -9 Q 80 -22 60 -21 Q 37 -20 17 -7 Q -5 6 -30 4 Q -64 2 -90 10 Z M -68 50 Q -47 38 -24 39 Q -2 43 25 23 Q 49 6 75 13 Q 91 19 88 33 Q 82 24 68 26 Q 45 30 22 45 Q 1 59 -18 54 Q -45 48 -68 50 Z M -32 67 Q -9 66 12 62 Q 44 59 59 47 Q 54 61 32 69 Q 9 77 -32 67 Z'),
+ strips:new Path2D('M -78 -9 Q -56 -23 -34 -30 M -41 -50 Q -16 -57 -2 -62 M 4 -21 Q 26 -18 51 -31 M -69 31 Q -53 24 -32 23 M 18 14 Q 40 5 53 2 M 42 51 Q 65 44 79 35'),
+ gust:new Path2D('M -62 -17 Q -33 -12 -11 -24 Q 20 -37 33 -19 Q 38 -11 27 -5 Q 32 -19 15 -18 Q 0 -17 -14 -10 Q -38 1 -62 -17 Z M -66 8 Q -29 5 -8 -4 Q 25 -19 45 -5 Q 56 3 46 12 Q 46 2 33 1 Q 11 -3 -10 10 Q -34 19 -66 8 Z M -43 32 Q -15 30 3 20 Q 28 7 39 20 Q 43 27 36 31 Q 34 20 19 25 Q -9 40 -43 32 Z'),
+ gustStrips:new Path2D('M -44 -11 Q -28 -9 -12 -16 M -52 9 Q -32 11 -19 5 M 0 3 Q 19 -5 34 -3 M -22 31 Q -6 28 5 23'),
+};
+
+function drawMothWindField(f,ctx=X){
+ const age=f.maxLife-f.life,fade=Math.min(1,Math.max(0,f.life/.42));
+ const scale=f.r/92,drift=Math.sin(age*4);
+ ctx.save();ctx.translate(f.x,f.y);ctx.rotate(f.windAngle||0);ctx.scale(scale,scale);
+ ctx.globalAlpha=.45*fade;ctx.fillStyle='#442961';ctx.fill(mothWindArt.ground);
+ ctx.translate(drift*3,Math.sin(age*2.9)*2);
+ ctx.globalAlpha=(.56+drift*.07)*fade;ctx.fillStyle='#a06cd0';ctx.fill(mothWindArt.ribbons);
+ ctx.globalAlpha=.67*fade;ctx.lineWidth=2.6;ctx.lineCap='round';
+ ctx.strokeStyle='#e6b9fc';ctx.stroke(mothWindArt.strips);ctx.restore();
+}
+
+function drawMothWindPush(f,ctx=X){
+ const fade=Math.min(1,Math.max(0,f.life/.28));
+ const stretch=1+(1-Math.max(0,f.life/.42))*.24;
+ ctx.save();ctx.translate(f.x,f.y);ctx.rotate(Math.atan2(f.vy,f.vx));ctx.scale(stretch,1);
+ ctx.globalAlpha=.76*fade;ctx.fillStyle='#af71de';ctx.fill(mothWindArt.gust);
+ ctx.globalAlpha=.86*fade;ctx.lineWidth=2.8;ctx.lineCap='round';
+ ctx.strokeStyle='#f1cdff';ctx.stroke(mothWindArt.gustStrips);ctx.restore();
+}
+
+let thornBramblePaths,rootBorerPaths;
+const thornStems=[[-22,5,.70,-.53],[-12,1,.94,-.19],[1,1,1.03,.10],[14,3,.81,.40],[22,7,.62,.63]];
+function drawThornBramble(f){
+ const art=thornBramblePaths??={
+   ground:new Path2D('M-36 8 -31 -7 -21 -15 -17 -24 -7 -22 0 -30 12 -24 20 -25 27 -14 33 -10 36 3 31 12 32 20 18 25 8 30 -5 27 -14 30 -23 23 -29 21 -31 13Z'),
+   inner:new Path2D('M-28 6 -21 -9 -12 -10 1 -21 13 -17 22 -12 24 -1 30 8 21 16 8 19 -2 24 -12 17 -22 15Z'),
+   cracks:new Path2D('M-33 8 -22 3 -13 7 -4 2 6 6 17 3 31 9 M-22 3 -21 -8 -27 -15 M-13 7 -21 15 -19 22 M-4 2 0 -8 -4 -19 M6 6 1 15 7 24 M17 3 23 -4 25 -12'),
+   thorn:new Path2D('M-6 5 C-6 -5 -4 -14 1 -23 Q6 -32 16 -35 Q10 -30 9 -23 Q14 -27 20 -26 Q12 -21 9 -14 Q6 -7 6 4 Q1 9 -6 5Z'),
+   face:new Path2D('M-3 3 Q-2 -11 6 -25 L16 -35 Q8 -24 8 -20 L11 -21 Q4 -11 3 4Z'),
+   glint:new Path2D('M1 -5 Q4 -18 10 -26 L16 -35 Q8 -24 8 -20Z'),
+ };
+ const age=Math.max(0,(f.maxLife||2.1)-f.life),opacity=Math.min(1,.62+f.life*1.6);
+ const rise=Math.min(1,.24+age*7);
+ X.save();X.translate(f.x,f.y);X.scale(f.r/36,f.r/36);
+ X.globalAlpha=opacity*.78;X.fillStyle='#493d29';X.strokeStyle='#241f16';X.lineWidth=2;
+ X.fill(art.ground);X.stroke(art.ground);
+ X.fillStyle='#8d7547';X.globalAlpha=opacity*.41;X.fill(art.inner);
+ X.globalAlpha=opacity*.91;X.strokeStyle='#312919';X.lineWidth=2.7;X.lineCap='round';X.lineJoin='round';X.stroke(art.cracks);
+ X.globalAlpha=opacity;X.strokeStyle='#28311c';X.lineWidth=2.2;
+ for(const [x,y,size,lean] of thornStems){
+   X.save();X.translate(x,y);X.rotate(lean);X.scale(size,size*rise);
+   X.fillStyle='#799847';X.fill(art.thorn);X.stroke(art.thorn);
+   X.fillStyle='#c1c867';X.fill(art.face);
+   X.fillStyle='#ecdd8d';X.fill(art.glint);X.restore();
+ }
+ X.restore();
+}
+function drawRootBorerRoots(f){
+ const art=rootBorerPaths??={
+   ground:new Path2D('M-35 3 -30 -9 -25 -13 -20 -20 -10 -21 -4 -28 8 -24 16 -25 23 -19 27 -14 34 -11 36 0 31 8 30 17 18 20 8 26 -5 24 -15 27 -24 17 -32 14Z'),
+   cracks:new Path2D('M-32 4 -24 1 -18 6 -9 -3 0 0 10 -7 18 -4 33 -7 M-24 1 -21 -8 -24 -16 M-18 6 -19 13 -25 17 M-9 -3 -9 -16 -5 -21 M0 0 2 9 11 13 13 20 M10 -7 15 -15 18 -23 M18 -4 24 0 29 10'),
+   roots:new Path2D('M-36 5 C-26 -2 -18 -13 -9 -12 Q-5 -18 -10 -27 Q-2 -23 -1 -12 Q7 -11 12 -6 Q20 -8 28 -18 Q27 -9 20 -4 Q26 -2 35 3 Q24 6 16 4 Q8 5 3 12 Q5 18 16 24 Q5 24 -2 17 Q-6 12 -1 6 Q5 2 8 -2 Q0 -8 -8 -4 Q-21 4 -26 18 Q-29 13 -26 8 Q-29 8 -36 5Z'),
+   grain:new Path2D('M-32 4 Q-22 2 -14 -6 Q-4 -14 9 -5 Q16 -1 29 2 M-22 10 Q-18 2 -11 -1 M-1 -11 Q-5 -16 -6 -20 M8 2 Q-4 9 0 15 Q3 19 10 21 M17 -5 Q23 -7 25 -13'),
+   face:new Path2D('M-30 4 Q-22 1 -15 -7 Q-9 -11 -2 -11 Q6 -10 15 -3 L8 -3 Q-7 -10 -15 -3 Q-20 2 -30 4Z M11 2 Q9 6 3 10 Q2 15 3 17 Q-2 14 2 9 Q6 4 11 2Z'),
+ };
+ const age=Math.max(0,(f.maxLife||1.7)-f.life),opacity=Math.min(1,.61+f.life*1.6);
+ const rise=Math.min(1,.23+age*7);
+ X.save();X.translate(f.x,f.y);X.rotate(f.rootAngle??0);X.scale(f.r/36,f.r/36);
+ X.globalAlpha=opacity*.72;X.fillStyle='#665036';X.strokeStyle='#32251e';X.lineWidth=2;
+ X.fill(art.ground);X.stroke(art.ground);
+ X.globalAlpha=opacity*.90;X.lineJoin='round';X.lineCap='round';X.strokeStyle='#30241d';X.lineWidth=2.4;X.stroke(art.cracks);
+ X.scale(1,rise);
+ X.globalAlpha=opacity;X.fillStyle='#946445';X.strokeStyle='#3c2b21';X.lineWidth=2.5;X.fill(art.roots);X.stroke(art.roots);
+ X.fillStyle='#c18c59';X.fill(art.face);X.strokeStyle='#62442f';X.lineWidth=1.25;X.stroke(art.grain);
+ X.restore();
+}
+
+const fungalAttackPaths={
+ sporeMat:new Path2D('M-31 5Q-32-4-25-9Q-28-17-19-22Q-13-29-4-24Q3-32 10-26Q18-29 21-21Q33-18 27-9Q36-3 29 4Q31 15 21 19Q21 27 12 25Q2 32-7 26Q-17 29-20 21Q-29 20-27 13Z'),
+ growth:new Path2D('M-24 6Q-11 2-4-5T21-15M-3-5Q-2-13-13-21M9-10Q18-6 25 3M-8-3Q-3 5-7 18M-7 16Q4 15 17 21'),
+ cap:new Path2D('M-8 0C-9-3-5-8 0-8C5-8 9-4 8 0Q3 3-8 0Z'),
+ capShine:new Path2D('M-5 -2Q-4-6 1-6Q5-6 6-3Q1-5-5-2Z'),
+ bloom:new Path2D('M-33 3Q-31-4-27-8L-30-11Q-23-12-20-19L-19-27-11-24Q-7-28-3-25L4-32 10-23 17-26 20-20 27-20 26-13 32-10 29-4 34 3 27 7 29 15 21 16 20 23 12 23 6 30-2 24-11 29-13 22-22 23-21 16-30 14-26 8Z'),
+ fronds:new Path2D('M-25 0Q-20-8-9-5Q-19-12-16-20Q-9-16-4-8Q-4-20 3-25Q7-20 3-7Q14-20 21-17Q21-10 10-4Q23-7 25-2Q19 5 9 5Q22 8 21 15Q15 17 6 10Q10 21 5 23Q-1 23-3 12Q-9 23-15 19Q-18 14-9 7Q-23 13-24 7Q-25 4-16 3Z'),
+ seed:new Path2D('M0-9Q7-5 6 2Q5 6 0 8Q-5 5-6 1Q-7-5 0-9Z'),
+ seedSplit:new Path2D('M0-6Q2-2 1 3Q.4 5-1 6Q-2 0 0-6Z'),
+ barb:new Path2D('M0-11Q3-9 4-4L7 0 4 1Q3 5 0 10Q-4 6-4 2L-7 1-4-3Q-3-8 0-11Z'),
+ barbSplit:new Path2D('M.3-8Q3-4 2 0Q1 4-.2 6Q.9 2-.5-2Z'),
+};
+const sporebackCaps=[[-13,4,.88,.11],[6,-10,.7,.22],[10,12,.98,.04]];
+function drawFungalHazard(f,boss){
+ const paths=fungalAttackPaths,final=boss==='gardenHeart';
+ const life=Math.max(0,f.life),age=(f.maxLife||life)-life,fade=Math.min(1,life/.36);
+ const scale=f.r/32;
+ X.save();X.translate(f.x,f.y);X.rotate(Math.sin(f.x*.031+f.y*.052)*.72);X.scale(scale,scale);
+ X.globalAlpha=fade*.71;X.fillStyle=final?'#4b2359':'#523c5b';X.fill(final?paths.bloom:paths.sporeMat);
+ if(final){
+   const swell=Math.min(1,age*7)*(.93+.07*Math.sin(age*8));
+   X.scale(.82+.18*swell,.82+.18*swell);
+   X.globalAlpha=fade*.80;X.fillStyle='#a94f91';X.fill(paths.fronds);
+   X.scale(.64,.64);X.rotate(.34);
+   X.fillStyle='#e396b9';X.fill(paths.fronds);
+   X.scale(.54,.54);X.rotate(.34);
+   X.fillStyle='#ffe0c5';X.fill(paths.fronds);
+ }else{
+   X.globalAlpha=fade*.49;X.strokeStyle='#ca8fab';X.lineWidth=1.4;X.lineCap='round';X.stroke(paths.growth);
+   for(const [x,y,size,delay] of sporebackCaps){
+     const lift=Math.max(0,Math.min(1,(age-delay)*4.7)),pulse=(age+delay)%1.07;
+     X.save();X.translate(x,y);X.scale(size,size);
+     X.globalAlpha=fade*lift*.84;X.fillStyle='#d9b8a5';X.fillRect(-1.5,-3*lift,3,6+3*lift);
+     X.translate(0,-6*lift);X.fillStyle='#ba77ae';X.fill(paths.cap);
+     X.fillStyle='#f4c0d3';X.fill(paths.capShine);
+     if(lift===1){
+       X.globalAlpha=fade*.45*(1-pulse/1.07);
+       X.fillStyle='#ffe5db';X.fillRect(-4-pulse*4,-10-pulse*12,2,2);X.fillRect(4+pulse*5,-11-pulse*9,1.5,1.5);
+     }
+     X.restore();
+   }
+ }
+ X.restore();
+}
+function drawFungalShot(f){
+ const paths=fungalAttackPaths,final=f.fungusBoss==='gardenHeart',a=Math.atan2(f.vy,f.vx);
+ const spin=final?0:Math.sin(f.life*12+f.x*.018)*.36,scale=f.r/(final?5.4:4.8);
+ X.save();X.translate(f.x,f.y);X.rotate(a+Math.PI/2+spin);X.scale(scale,scale);
+ X.fillStyle=final?'#e0a5bb':'#ebc9d2';X.strokeStyle=final?'#55315e':'#543b5e';X.lineWidth=1.6;X.lineJoin='round';
+ const shell=final?paths.barb:paths.seed;
+ X.stroke(shell);X.fill(shell);
+ X.fillStyle=final?'#fff0cd':'#98678c';X.fill(final?paths.barbSplit:paths.seedSplit);
+ X.restore();
+}
 function playerDrawPose(p,bugId,time,aimTurn,settling){
  let pose=playerDrawPoses.get(p);
  if(!pose||time<pose.time||time-pose.time>.15){
@@ -5937,6 +6283,9 @@ function draw(now=performance.now()){
  const simpleEnemyEffects=DESKTOP_PERF_RENDER||lowStoryFx()||game.enemies.length>=18||
    window.BBMobile.state.quality<.85||window.BBMobile.hasReducedRenderBudget();
  // Late Story bosses use a single contact shadow in place of blur on every path.
+ if(mode==='story'&&game.wave===20){
+   for(const f of game.fx)if(f.earthCrack)drawMoleBurrow(f);
+ }
  for(const e of game.enemies){const m=e.boss?0:Math.max(90,e.r*3);if(!e.boss&&(e.x+m<0||e.x-m>W||e.y+m<0||e.y-m>H))continue;drawEnemy(e,simpleEnemyEffects,lateStoryBossFight)}
  const simpleStoryEffects=lateStoryBossFight||lowStoryFx();
  for(const f of game.fx){
@@ -5945,11 +6294,10 @@ function draw(now=performance.now()){
      const q=Math.max(0,f.life/(f.maxLife||1.15));X.globalAlpha=Math.min(1,q*1.8);drawBigBugHeartFx(f.x,f.y,30);X.globalAlpha=1;continue
    }
    if(f.mothGust){
-     const q=Math.max(0,f.life/.38);X.save();X.translate(f.x,f.y);X.globalAlpha=.18+.38*q;X.strokeStyle='#d7c6dd';X.lineWidth=2;
-     for(let i=-1;i<=1;i++){X.beginPath();X.arc(-8,i*8,20+i*3,-.7,.55);X.stroke()}
-     X.restore();X.globalAlpha=1;continue
+     drawMothWindPush(f);continue;
    }
    if(f.earthCrack){
+     if(mode==='story'&&game.wave===20)continue;
      const max=f.maxLife||3.0,age=max-f.life,r=f.r||32,seed=f.seed||0,fade=f.life<.72?Math.max(0,f.life/.72):1,grow=Math.min(1,age/.18);
      X.save();X.translate(f.x,f.y);X.strokeStyle='#4a3526';X.lineWidth=2.15;X.lineCap='round';X.lineJoin='round';
      for(let i=0;i<5;i++){
@@ -5984,30 +6332,21 @@ function draw(now=performance.now()){
      X.restore();X.globalAlpha=1;continue
    }
    if(f.bossHazard){
-     const q=Math.max(0,f.life/(f.maxLife||1)),pulse=.85+.15*Math.sin(game.time*9);X.save();X.translate(f.x,f.y);X.globalAlpha=.28+.42*q;
-     const cols={acid:'#e58b3b',dark:'#7d5a91',ripple:'#a8e7df',thorn:'#b8d05b',webline:'#e8d9f4',root:'#9a6a42',rootFinal:'#b77a4d',spore:'#c879d1',clamp:'#d86b45'};X.strokeStyle=cols[f.style]||'#f0d16a';X.fillStyle=cols[f.style]||'#f0d16a';X.lineWidth=f.style==='webline'?3:2.5;
-     if(f.style==='acid'){
-       const age=(f.maxLife||1)-f.life,seed=f.spraySeed||0,ang=Number.isFinite(f.sprayAngle)?f.sprayAngle:-Math.PI/2;
-       X.rotate(ang+Math.PI/2);
-       X.globalAlpha=.42+.50*q;
-       const flameStart=lowStoryFx()?-1:-2,flameEnd=lowStoryFx()?1:2;
-       for(let i=flameStart;i<=flameEnd;i++){
-         const sway=Math.sin(game.time*10+seed+i*1.7)*3.2,baseX=i*f.r*.18+sway;
-         const h=f.r*(.48+.10*((i+5)%3))*(.88+.12*Math.sin(game.time*8+seed+i));
-         const w=f.r*(.16+(i===0?.05:0));
-         X.fillStyle=i%2===0?'#e66d28':'#f39a32';
-         X.beginPath();X.moveTo(baseX-w,f.r*.34);X.quadraticCurveTo(baseX-w*.75,0,baseX+sway*.22,-h);X.quadraticCurveTo(baseX+w*.9,-h*.35,baseX+w,f.r*.34);X.closePath();X.fill();
-         X.fillStyle='#ffd35a';X.globalAlpha=.30+.42*q;X.beginPath();X.moveTo(baseX-w*.42,f.r*.28);X.quadraticCurveTo(baseX,-h*.12,baseX+sway*.12,-h*.58);X.quadraticCurveTo(baseX+w*.45,-h*.12,baseX+w*.42,f.r*.28);X.closePath();X.fill();X.globalAlpha=.42+.50*q;
-       }
-       // Small ember flecks make the spray read as flame without adding extra FX objects.
-       X.fillStyle='#ffd86a';for(let i=0,n=lowStoryFx()?2:4;i<n;i++){const yy=-f.r*(.12+i*.18),xx=Math.sin(seed+i*2.1+game.time*7)*f.r*.32;X.beginPath();X.arc(xx,yy,1.5+(i%2),0,6.28);X.fill()}
+     if(f.style==='acid'){drawBombardierPool(f);continue;}
+     if(f.style==='dark'){drawMothWindField(f);continue;}
+     if(mode==='story'&&f.style==='thorn'){drawThornBramble(f);continue;}
+     if(mode==='story'&&f.style==='root'){drawRootBorerRoots(f);continue;}
+     if(mode==='story'&&f.style==='spore'&&(game.wave===85||game.wave===100)){
+       drawFungalHazard(f,f.fungusBoss||(game.wave===100?'gardenHeart':'sporeBeetle'));continue;
      }
-     else if(f.style==='thorn'){for(let i=0;i<7;i++){let a=i*6.283/7;X.beginPath();X.moveTo(0,0);X.lineTo(Math.cos(a)*f.r*pulse,Math.sin(a)*f.r*pulse);X.stroke()}}
+     const q=Math.max(0,f.life/(f.maxLife||1)),pulse=.85+.15*Math.sin(game.time*9);X.save();X.translate(f.x,f.y);X.globalAlpha=.28+.42*q;
+     const cols={ripple:'#a8e7df',thorn:'#b8d05b',webline:'#e8d9f4',root:'#9a6a42',rootFinal:'#b77a4d',spore:'#c879d1',clamp:'#d86b45'};X.strokeStyle=cols[f.style]||'#f0d16a';X.fillStyle=cols[f.style]||'#f0d16a';X.lineWidth=f.style==='webline'?3:2.5;
+     if(f.style==='thorn'){for(let i=0;i<7;i++){let a=i*6.283/7;X.beginPath();X.moveTo(0,0);X.lineTo(Math.cos(a)*f.r*pulse,Math.sin(a)*f.r*pulse);X.stroke()}}
      else if(f.style==='rootFinal'||f.style==='root'||f.style==='webline'){
        if(f.style==='rootFinal'){X.lineWidth=3.2;X.globalAlpha=.38+.46*q}
        for(const path of hazardStrokes(f.style,f.r))X.stroke(path);
      }
-     else if(f.style!=='clamp'){X.beginPath();X.arc(0,0,f.r*pulse,0,6.28);X.stroke();if(f.style==='dark'){X.globalAlpha=.09+.13*q;X.fill()}if(f.style==='spore')for(let i=0,n=lowStoryFx()?3:6;i<n;i++){let a=i*(6.283/n)+game.time;X.beginPath();X.arc(Math.cos(a)*f.r*.55,Math.sin(a)*f.r*.55,5,0,6.28);X.fill()}}
+     else if(f.style!=='clamp'){X.beginPath();X.arc(0,0,f.r*pulse,0,6.28);X.stroke();if(f.style==='spore')for(let i=0,n=lowStoryFx()?3:6;i<n;i++){let a=i*(6.283/n)+game.time;X.beginPath();X.arc(Math.cos(a)*f.r*.55,Math.sin(a)*f.r*.55,5,0,6.28);X.fill()}}
      X.restore();X.globalAlpha=1;continue
    }
    if(f.web){
@@ -6051,11 +6390,10 @@ function draw(now=performance.now()){
        X.save();X.translate(f.x,f.y);X.rotate(Math.atan2(f.vy||0,f.vx||1)+Math.PI/2);
        X.fillStyle='#ffd84a';X.strokeStyle='#fff0a0';X.lineWidth=1.2;X.shadowColor='#ffbd24';X.shadowBlur=8;
        X.beginPath();X.moveTo(0,-f.r*1.65);X.lineTo(f.r*.78,0);X.lineTo(0,f.r*1.65);X.lineTo(-f.r*.78,0);X.closePath();X.fill();X.stroke();X.restore();
+     }else if(f.fungusBoss&&mode==='story'){
+       drawFungalShot(f);
      }else if(f.bombardierFire){
-       // Hand-drawn flame projectile for Bombardier's new Fire Burst; collision remains the normal sting circle.
-       X.save();X.translate(f.x,f.y);X.rotate(Math.atan2(f.vy||0,f.vx||1)+Math.PI/2);X.shadowColor=simpleStoryEffects?'transparent':'#ff7a20';X.shadowBlur=simpleStoryEffects?0:8;
-       X.fillStyle='#e96828';X.beginPath();X.moveTo(0,-f.r*1.7);X.quadraticCurveTo(f.r*1.05,-f.r*.15,f.r*.7,f.r*.9);X.quadraticCurveTo(0,f.r*.55,-f.r*.7,f.r*.9);X.quadraticCurveTo(-f.r*1.05,-f.r*.15,0,-f.r*1.7);X.fill();
-       X.fillStyle='#ffd45a';X.beginPath();X.moveTo(0,-f.r*.95);X.quadraticCurveTo(f.r*.5,0,0,f.r*.55);X.quadraticCurveTo(-f.r*.5,0,0,-f.r*.95);X.fill();X.restore();X.shadowColor='transparent';
+       drawBombardierBolt(f);
      }else{
        X.fillStyle=f.sonic?'#dff7cf':(f.venom?'#b56cff':'#ff5f55');X.shadowColor=simpleStoryEffects?'transparent':(f.sonic?'#efffd0':(f.venom?'#8d35cf':'#ff3b30'));X.shadowBlur=simpleStoryEffects?0:6;X.beginPath();X.arc(f.x,f.y,f.r,0,6.28);X.fill();X.shadowColor='transparent';
      }
@@ -6092,7 +6430,9 @@ function draw(now=performance.now()){
  X.rotate(p.face+lean);
  X.scale(1+Math.sin(game.time*7)*.018,1-Math.sin(game.time*7)*.018);
  if((p.hurtFlash||0)>0){X.shadowColor='#ff3b30';X.shadowBlur=lateStoryBossFight?0:18;X.globalAlpha=.78+.22*Math.sin(FRAME_NOW/35)}
- drawPlayerStyled(X,bugId,p.r*2.05,false,movePhase,moveAmp);
+ const blinkTime=game.time%10.7;
+ const blinking=(mode==='story'||mode==='endless')&&((blinkTime>=3.74&&blinkTime<3.85)||(blinkTime>=8.93&&blinkTime<9.04));
+ drawPlayerStyled(X,bugId,p.r*2.05,false,movePhase,moveAmp,blinking);
  X.restore();
 
  // Little Buddy Army holds a wide, evenly spaced protective ring around the player.
@@ -6234,7 +6574,8 @@ const GARDEN_BOOK={
   {key:'enemy:beetle',id:'beetle',name:'Armored Beetle',desc:'A stubborn little bug with tons of health.'},
   {key:'enemy:wasp',id:'wasp',name:'Garden Wasp',desc:'Fast and aggressive, don’t get stung!'},
   {key:'enemy:stink',id:'stink',name:'Stink Bug',desc:'Smells disgusting and WILL poison you.'},
-  {key:'enemy:spider',id:'spider',name:'Garden Spider',desc:'Eight legs, Two fangs, and mean.'}
+  {key:'enemy:spider',id:'spider',name:'Garden Spider',desc:'Eight legs, Two fangs, and mean.'},
+  {key:'enemy:stickBug',id:'stickBug',name:'Stick Bug',desc:'Takes two steps, plants its feet, and sweeps with its long front legs.'}
  ],
  boss:[
   {key:'enemy:hornet',id:'hornet',name:'Hornet',desc:'The garden’s first big fight. Fast enough to crowd you quickly.'},
@@ -6543,7 +6884,7 @@ const titleGarden=$('titleGarden'),TG=titleGarden?.getContext('2d');
 const titleTexture=document.createElement('canvas'),titleTextureContext=titleTexture.getContext('2d');
 let titleBugs=[],titleSpawnAt=0,titleLast=performance.now(),titleRAF=0,titleLeafSeed=[];
 let titleWidth=0,titleHeight=0,titleNeedsPaint=true;
-const TITLE_KINDS=['ant','beetle','spider','wasp','stink'];
+const TITLE_KINDS=['ant','beetle','spider','wasp','stink','mosquito'];
 function resizeTitleGarden(){
  if(!titleGarden||!TG)return;
  const {width,height}=titleGarden.getBoundingClientRect();
@@ -6566,10 +6907,9 @@ function drawTitleBug(b,now){
  window.BBRoundedSprites.regular(TG,b.kind,b.r,false,t*13);
  TG.restore();
 }
-function spawnTitleBug(initial=false, xOverride=null, speedOverride=null){
- if(!titleGarden)return;const w=titleGarden.getBoundingClientRect().width,h=titleGarden.getBoundingClientRect().height;
- const kind=TITLE_KINDS[Math.floor(Math.random()*TITLE_KINDS.length)],r=kind==='spider'?13:12+Math.random()*3;
- titleBugs.push({kind,r,x:xOverride??(24+Math.random()*Math.max(20,w-48)),y:initial?(-30-Math.random()*h*.25):-38,speed:speedOverride??(48+Math.random()*24),drift:(Math.random()-.5)*10,phase:Math.random()*6.28,wobble:(Math.random()-.5)*.12});
+function spawnTitleBug(kind,x,speed){
+ const r=kind==='stickBug'?16:kind==='spider'?13:12+Math.random()*3;
+ titleBugs.push({kind,r,x,y:-38,speed,drift:(Math.random()-.5)*10,phase:Math.random()*6.28,wobble:(Math.random()-.5)*.12});
 }
 function drawTitleBuddy(x,y,now,lookBack=false){
  const t=now/1000;
@@ -6585,9 +6925,14 @@ function drawTitleTexture(ctx,w,h){
 let titleSceneStart=0,titleSceneEnemiesSpawned=false,titleSceneEnemyOffsets=[],titleScenePlayed=false,titleSceneLastStart=0;
 function resetTitleScene(now,w){
  titleSceneStart=now;titleSceneLastStart=now;titleScenePlayed=false;titleSceneEnemiesSpawned=false;titleBugs=[];
+ const discovered=Array.isArray(save.discovered)?save.discovered:[];
+ const kinds=TITLE_KINDS.filter(kind=>discovered.includes('enemy:'+kind));
+ const stick=discovered.includes('enemy:stickBug');
  // Keep the larger swarm spread across most of the screen instead of bunching together.
- const spread=[-.40,-.29,-.18,-.07,.07,.18,.29,.40];
- titleSceneEnemyOffsets=spread.map((f,i)=>({off:f*w,delay:(i%4)*.08}));
+ const spread=kinds.length?[-.40,-.29,-.18,-.07,.07,.18,.29,.40]:stick?[.40]:[];
+ titleSceneEnemyOffsets=spread.map((f,i)=>({
+   off:f*w,kind:stick&&i===spread.length-1?'stickBug':kinds[Math.floor(Math.random()*kinds.length)]
+ }));
 }
 function finishTitleScene(){
  // Finish cleanly, then stay idle until the 20-second Home replay mark.
@@ -6615,7 +6960,8 @@ function titleGardenLoop(now){
    let buddyY,lookBack=false;
    // Buddy arrives first, pauses physically behind the logo (the logo itself masks him),
    // peeks out to look back, then bolts as the swarm catches up.
-   if(t<1.55){const q=t/1.55,e=1-Math.pow(1-q,3);buddyY=-42+(logoHideY+42)*e}
+   if(!titleSceneEnemyOffsets.length)buddyY=-42+(h+137)*Math.min(1,t/4.1);
+   else if(t<1.55){const q=t/1.55,e=1-Math.pow(1-q,3);buddyY=-42+(logoHideY+42)*e}
    else if(t<2.35){buddyY=logoHideY;lookBack=t>1.95}
    else if(t<2.78){const q=(t-2.35)/.43,e=q*q*(3-2*q);buddyY=logoHideY+(peekY-logoHideY)*e;lookBack=true}
    else if(t<3.30){buddyY=peekY;lookBack=true}
@@ -6625,7 +6971,7 @@ function titleGardenLoop(now){
    if(t>=3.24&&!titleSceneEnemiesSpawned){
     titleSceneEnemiesSpawned=true;
     titleSceneEnemyOffsets.forEach((o,i)=>{
-     spawnTitleBug(false,Math.max(28,Math.min(w-28,cx+o.off)),118+(i%3)*9);
+     spawnTitleBug(o.kind,Math.max(28,Math.min(w-28,cx+o.off)),118+(i%3)*9);
      const bug=titleBugs[titleBugs.length-1];
      bug.y=-4+(i%4)*18;
      bug.chasePull=(cx-bug.x)*.036;
@@ -7028,7 +7374,7 @@ const S=window.show;if(typeof S==='function')window.show=function(){const o=S.ap
 </script>
 
 
-<script src="mobile-game.js?v=19.1.0-ios.21"></script>
+<script src="mobile-game.js?v=19.1.0-ios.24"></script>
 <script src="native-store.js?v=19.1.0-ios.5"></script>
 <script src="mobile-ui.js?v=19.1.0-ios.10"></script>
 </body>
