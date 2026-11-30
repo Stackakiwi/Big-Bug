@@ -1373,7 +1373,7 @@ body.g159 #upgrade .choice .buddyUpgradeIcon{
     <div class="muted homeBestFancy">BEST WAVE&nbsp; <b id="homeBest">0</b><span id="endlessBestWrap" class="hidden"> &nbsp;•&nbsp; MOSQUITO MODE&nbsp; <b id="homeEndlessBest">0</b></span></div>
   </div>
   <div class="homeFooter">
-    <div class="versionCorner" aria-hidden="true">v19.1.0-ios.16</div>
+    <div class="versionCorner" aria-hidden="true">v19.1.0-ios.20</div>
     <button id="homeCreditsBtn" class="btn dark small hidden" data-action="credits" aria-label="Credits">CREDITS</button>
     <button id="globalSettingsBtn" class="btn dark small" data-action="settings" aria-label="Settings">⚙️ SETTINGS</button>
   </div>
@@ -1588,6 +1588,7 @@ body.g159 #upgrade .choice .buddyUpgradeIcon{
 <script src="game-timers.js"></script>
 <script src="content-settings.js?v=19.1.0-ios.9"></script>
 <script src="arena-designs.js?v=19.1.0-ios.9"></script>
+<script src="sprite-art.js?v=19.1.0-ios.20"></script>
 <script>
 const BB_DEV_MODE=false; // Production builds have no developer entry points.
 const bbSetTimeout=window.BBGameTimers.setTimeout,bbClearTimeout=window.BBGameTimers.clearTimeout;
@@ -1738,7 +1739,14 @@ function syncLegendaryGolden(showNotice=false){if(!allPermanentMaxed())return fa
 function showLegendaryReveal(){let d=$('legendaryReveal');if(!d){d=document.createElement('div');d.id='legendaryReveal';d.innerHTML='<div class="legendaryRevealCard"><div class="legendaryStars">✦ &nbsp; ✦ &nbsp; ✦</div><canvas id="legendaryRevealBug" width="150" height="150"></canvas><small>THE GARDEN HAS REVEALED A LEGEND</small><h2>THE LEGENDARY<br>GOLDEN LADYBUG</h2><p>You maxed every permanent Power Up. A legendary bug is now waiting in The Bug Parade.</p><button class="btn legendaryRevealBtn">SEE THE LEGEND</button></div>';document.body.appendChild(d);d.querySelector('button').onclick=()=>{d.remove();screen('bugs');buildBugScreen()};const c=d.querySelector('canvas'),q=c.getContext('2d');q.translate(75,75);drawPlayableBug(q,'golden',82,true)}d.classList.remove('hidden')}
 
 
-function drawPlayableBug(ctx,id,size=28,glow=false,legPhase=0,legAmp=0){
+function drawPlayableEyes(ctx,offset,y,width,height,color,tilt=0){
+ for(const side of [-1,1]){
+   const x=side*offset;
+   ctx.fillStyle=color;ctx.beginPath();ctx.ellipse(x,y,width,height,side*tilt,0,Math.PI*2);ctx.fill();
+   ctx.fillStyle='#241e19';ctx.beginPath();ctx.arc(x,y-height*.16,height*.36,0,Math.PI*2);ctx.fill();
+ }
+}
+function drawClassicPlayableBug(ctx,id,size=28,glow=false,legPhase=0,legAmp=0,armored=false){
  ctx.save();
  const s=size/28;
  ctx.scale(s,s);
@@ -1749,7 +1757,7 @@ function drawPlayableBug(ctx,id,size=28,glow=false,legPhase=0,legAmp=0){
    const goldLeg=(x1,y1,x2,y2)=>{ctx.strokeStyle='#b77a16';ctx.lineWidth=2.35;ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke()};
    let li=0;for(const sy of [-7,0,7]){const step=legAmp?Math.sin(legPhase+li*2.15)*legAmp:0;goldLeg(-9,sy,-16,sy+(sy===0?0:(sy<0?-4:4))+step);goldLeg(9,sy,16,sy+(sy===0?0:(sy<0?-4:4))-step);li++}
    ctx.shadowColor='#ffd84f';ctx.shadowBlur=glow?24:11;ctx.fillStyle='#342713';ctx.beginPath();ctx.ellipse(0,-10,7.8,6,0,0,6.283);ctx.fill();
-   ctx.fillStyle='#fff6cf';for(const ex of [-2.8,2.8]){ctx.beginPath();ctx.arc(ex,-11.2,1.6,0,6.283);ctx.fill()}ctx.fillStyle='#241b0c';for(const ex of [-2.8,2.8]){ctx.beginPath();ctx.arc(ex,-11.5,.65,0,6.283);ctx.fill()}
+   ctx.save();ctx.shadowBlur=0;drawPlayableEyes(ctx,2.8,-13,1.5,1.35,'#fff2cf');ctx.restore();
    const g=ctx.createLinearGradient(-10,-8,10,14);g.addColorStop(0,'#fff09a');g.addColorStop(.35,'#f5c52f');g.addColorStop(.7,'#d99612');g.addColorStop(1,'#8f5a09');ctx.fillStyle=g;ctx.beginPath();ctx.ellipse(0,2,10.8,13.3,0,0,6.283);ctx.fill();ctx.strokeStyle='#5a3a0b';ctx.lineWidth=2;ctx.stroke();ctx.beginPath();ctx.moveTo(0,-8);ctx.lineTo(0,14);ctx.stroke();
    ctx.fillStyle='#5a3a0b';for(const q of [[-5,-2],[5,-2],[-5,6],[5,6]]){ctx.beginPath();ctx.arc(q[0],q[1],1.8,0,6.283);ctx.fill()}ctx.strokeStyle='#f8df72';ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(-7,-5);ctx.quadraticCurveTo(0,-1,7,-5);ctx.stroke();ctx.beginPath();ctx.moveTo(-6,10);ctx.quadraticCurveTo(0,6,6,10);ctx.stroke();ctx.shadowColor='#ffe77a';ctx.shadowBlur=9;ctx.strokeStyle='#fff0a0';ctx.lineWidth=.75;ctx.globalAlpha=.72;ctx.beginPath();ctx.ellipse(0,2,12.1,14.5,0,0,6.283);ctx.stroke();ctx.globalAlpha=1
  }else if(id==='beetle'){
@@ -1760,7 +1768,10 @@ function drawPlayableBug(ctx,id,size=28,glow=false,legPhase=0,legAmp=0){
    ctx.strokeStyle='#171714';ctx.lineWidth=1.7;ctx.stroke();
    ctx.beginPath();ctx.moveTo(0,-8);ctx.lineTo(0,12);ctx.stroke();
    ctx.fillStyle='#25251f';ctx.beginPath();ctx.ellipse(0,-10,7.6,5.4,0,0,6.283);ctx.fill();
-   ctx.strokeStyle='#171714';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(-3,-14);ctx.quadraticCurveTo(-7,-19,-4,-21);ctx.moveTo(3,-14);ctx.quadraticCurveTo(7,-19,4,-21);ctx.stroke();
+   if(!armored){
+     ctx.strokeStyle='#171714';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(-3,-14);ctx.quadraticCurveTo(-7,-19,-4,-21);ctx.moveTo(3,-14);ctx.quadraticCurveTo(7,-19,4,-21);ctx.stroke();
+   }
+   drawPlayableEyes(ctx,2.75,-11.8,1.48,.88,'#d8aa5c',.20);
    ctx.fillStyle='#a8bb62';ctx.beginPath();ctx.ellipse(-3,0,1.3,3.2,-.2,0,6.283);ctx.fill();
  }else if(id==='butterfly'){
    // Four wings, slim body and antennae. The playable butterfly gets only a very
@@ -1772,19 +1783,20 @@ function drawPlayableBug(ctx,id,size=28,glow=false,legPhase=0,legAmp=0){
    ctx.fillStyle='#25221f';ctx.beginPath();ctx.ellipse(0,2,3.3,12,0,0,6.283);ctx.fill();
    ctx.fillStyle='#393229';ctx.beginPath();ctx.arc(0,-10,4,0,6.283);ctx.fill();
    ctx.strokeStyle='#25221f';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(-1,-12);ctx.quadraticCurveTo(-5,-18,-8,-19);ctx.moveTo(1,-12);ctx.quadraticCurveTo(5,-18,8,-19);ctx.stroke();
+   drawPlayableEyes(ctx,1.55,-11.05,1.06,.96,'#f6e8bf');
  }else{
    // Ladybug: familiar red split shell with clean black spots. The playable ladybug can
    // supply a tiny procedural leg phase; all menu/helper renders remain perfectly static.
    let li=0;for(const sy of [-7,0,7]){const step=legAmp?Math.sin(legPhase+li*2.15)*legAmp:0;leg(-8,sy,-14,sy+(sy===0?0:(sy<0?-3:3))+step);leg(8,sy,14,sy+(sy===0?0:(sy<0?-3:3))-step);li++}
    ctx.fillStyle='#24211e';ctx.beginPath();ctx.ellipse(0,-9,7,5.5,0,0,6.283);ctx.fill();
    // Friendly eyes make the player read as a character instead of a generic ladybug symbol.
-   ctx.fillStyle='#f7f3df';for(const ex of [-2.7,2.7]){ctx.beginPath();ctx.arc(ex,-10.5,1.55,0,6.283);ctx.fill()}
-   ctx.fillStyle='#171714';for(const ex of [-2.7,2.7]){ctx.beginPath();ctx.arc(ex,-10.9,.65,0,6.283);ctx.fill()}
+   ctx.fillStyle='#f7f3df';for(const ex of [-2.7,2.7]){ctx.beginPath();ctx.arc(ex,-11.5,1.4,0,6.283);ctx.fill()}
+   ctx.fillStyle='#171714';for(const ex of [-2.7,2.7]){ctx.beginPath();ctx.arc(ex,-11.7,.62,0,6.283);ctx.fill()}
    ctx.fillStyle='#d9473f';ctx.beginPath();ctx.ellipse(0,2,10,12.5,0,0,6.283);ctx.fill();
    ctx.strokeStyle='#24211e';ctx.lineWidth=1.8;ctx.stroke();
    ctx.beginPath();ctx.moveTo(0,-8);ctx.lineTo(0,14);ctx.stroke();
    ctx.fillStyle='#272421';for(const q of [[-5,-2],[5,-2],[-5,6],[5,6]]){ctx.beginPath();ctx.arc(q[0],q[1],2,0,6.283);ctx.fill()}
-   ctx.strokeStyle='#24211e';ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(-2,-12);ctx.lineTo(-6,-16);ctx.moveTo(2,-12);ctx.lineTo(6,-16);ctx.stroke();
+   ctx.strokeStyle='#24211e';ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(-3,-13.6);ctx.lineTo(-6,-16);ctx.moveTo(3,-13.6);ctx.lineTo(6,-16);ctx.stroke();
  }
  ctx.restore();
 }
@@ -1797,7 +1809,7 @@ function grantMedievalBundle(){save.cosmetics.medievalBundle=true;for(const id o
 function medievalKey(id){return 'medieval:'+id}
 function medievalOwned(id){return !!save.cosmetics?.owned?.includes(medievalKey(id))}
 function medievalEquipped(id){return save.cosmetics?.enabled!==false&&save.cosmetics?.equipped?.[id]==='medieval'}
-function drawMedievalArmor(ctx,id,size=28){
+function drawClassicMedievalArmor(ctx,id,size=28){
  ctx.save();const s=size/28;ctx.scale(s,s);ctx.lineCap='round';ctx.lineJoin='round';
 
  if(id==='ladybug'){
@@ -1837,6 +1849,7 @@ function drawMedievalArmor(ctx,id,size=28){
   // reinforced horn makes medieval beetle's head/body shape noticeably different
   ctx.fillStyle='#777b72';ctx.strokeStyle='#24251f';ctx.lineWidth=1.5;
   ctx.beginPath();ctx.moveTo(-2,-14);ctx.quadraticCurveTo(-1,-20,0,-23);ctx.quadraticCurveTo(2,-19,3,-14);ctx.closePath();ctx.fill();ctx.stroke();
+  drawPlayableEyes(ctx,2.7,-7.8,1.23,.62,'#e5ba7a',.14);
 
   // broad side pauldrons
   for(const sx of [-1,1]){
@@ -1861,6 +1874,7 @@ function drawMedievalArmor(ctx,id,size=28){
   ctx.fillStyle='#74766f';ctx.strokeStyle='#292923';ctx.lineWidth=1.6;
   ctx.beginPath();ctx.moveTo(-5,-13);ctx.quadraticCurveTo(0,-19,5,-13);ctx.lineTo(4,-8);ctx.lineTo(-4,-8);ctx.closePath();ctx.fill();ctx.stroke();
   ctx.strokeStyle='#bd9138';ctx.lineWidth=1.3;ctx.beginPath();ctx.moveTo(-4,-10.5);ctx.lineTo(4,-10.5);ctx.stroke();
+  if(id==='butterfly')drawPlayableEyes(ctx,1.55,-9.10,.91,.74,'#f6e8bf');
 
   // little herald finials on antennae
   ctx.fillStyle='#d0aa51';
@@ -1873,7 +1887,7 @@ function drawMedievalArmor(ctx,id,size=28){
 
   // wing heraldry — graphic stripes instead of realistic texture
   ctx.strokeStyle='#d0aa52';ctx.lineWidth=1.45;
-  ctx.beginPath();ctx.moveTo(-12,-7);ctx.quadraticCurveTo(-8,-1,-5,3);ctx.moveTo(12,-7);ctx.quadraticCurveTo(8,-1,5,3);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(-13,-6);ctx.quadraticCurveTo(-13,-1,-10,2);ctx.moveTo(13,-6);ctx.quadraticCurveTo(13,-1,10,2);ctx.stroke();
   ctx.beginPath();ctx.moveTo(-11,7);ctx.lineTo(-6,9);ctx.moveTo(11,7);ctx.lineTo(6,9);ctx.stroke();
 
   // tiny trailing banner tabs change the rear silhouette
@@ -1883,13 +1897,20 @@ function drawMedievalArmor(ctx,id,size=28){
  }
  ctx.restore();
 }
+function drawPlayableBug(ctx,id,size=28,glow=false,legPhase=0,legAmp=0,armored=false){
+ if(game?.mode==='gold'){
+   drawClassicPlayableBug(ctx,id,size,glow,legPhase,legAmp,armored);
+   if(armored)drawClassicMedievalArmor(ctx,id,size);
+   return;
+ }
+ window.BBRoundedSprites.player(ctx,id,size,glow,legPhase,legAmp,armored);
+}
 function drawPlayerStyled(ctx,id,size=28,glow=false,legPhase=0,legAmp=0){
- drawPlayableBug(ctx,id,size,glow,legPhase,legAmp);
- if(medievalEquipped(id))drawMedievalArmor(ctx,id,size);
+ drawPlayableBug(ctx,id,size,glow,legPhase,legAmp,medievalEquipped(id));
 }
 function makeMedievalPreview(id){
  const c=document.createElement('canvas');c.width=94;c.height=94;c.className='medievalPreview';
- const q=c.getContext('2d');q.translate(47,48);drawPlayableBug(q,id,54,false);drawMedievalArmor(q,id,54);return c;
+ const q=c.getContext('2d');q.translate(47,49);drawPlayableBug(q,id,51,false,0,0,true);return c;
 }
 function buildCosmetics(){
  if(!save.cosmetics)save.cosmetics={owned:[],equipped:{},medievalBundle:false,enabled:true};
@@ -1929,8 +1950,7 @@ function paintMenuLadybugs(){
   ctx.clearRect(0,0,canvas.width,canvas.height);
   ctx.save();
   ctx.translate(canvas.width/2,canvas.height/2+offsetY);
-  drawPlayableBug(ctx,'ladybug',size,false);
-  if(id==='homeBugHero'&&medievalEquipped('ladybug'))drawMedievalArmor(ctx,'ladybug',size);
+  drawPlayableBug(ctx,'ladybug',size,false,0,0,id==='homeBugHero'&&medievalEquipped('ladybug'));
   ctx.restore();
  }
 }
@@ -2829,7 +2849,7 @@ function buildBugScreen(){
  for(const id of (save.unlocked||[]))if(BUGS[id])gardenDiscover('player:'+id);
  const grid=$('bugGrid');grid.innerHTML='';
  const normalIds=['ladybug','beetle','butterfly'];
- normalIds.forEach(id=>{const b=BUGS[id],unlocked=save.unlocked.includes(id),selected=save.selected===id,starter=id==='ladybug';const el=document.createElement('div');el.className='card'+(selected?' selected':'');const unlockWave=id==='beetle'?20:25,eligible=starter||save.best>=unlockWave;const lockNote='';const leafCost=id==='beetle'?5000:7500;const actions=unlocked?`<button class="btn small green">${selected?'SELECTED':'SELECT'}</button>`:starter?'':eligible?`<button class="btn small leafBugUnlock"><span class="leafCurrencyIcon bbLeafIcon"></span>${leafCost.toLocaleString()}</button>`:`<div class="bugUnlockChoices"><button class="btn small dark" disabled>REACH WAVE ${unlockWave}</button><span>OR</span><button class="btn small goldUnlockBtn"><span class="goldLeafIcon" aria-hidden="true"></span>${EARLY_BUG_GOLD_COST}</button></div>`;el.innerHTML=`<div class="art bugPreview"></div><b>${b.name}</b><p class="muted">${b.desc}</p>${lockNote}${actions}`;const pv=document.createElement('canvas');pv.width=76;pv.height=76;const q=pv.getContext('2d');q.translate(38,38);drawPlayableBug(q,id,50,false);if(medievalEquipped(id))drawMedievalArmor(q,id,50);el.querySelector('.bugPreview').appendChild(pv);if(unlocked){el.querySelector('button').onclick=()=>{initAudio();save.selected=id;persist();buildBugScreen()}}else if(!starter){const goldBtn=el.querySelector('.goldUnlockBtn'),leafBtn=el.querySelector('.leafBugUnlock');if(goldBtn)goldBtn.onclick=()=>buyStandardBug(id,'gold');if(leafBtn)leafBtn.onclick=()=>buyStandardBug(id,'leaf')}grid.appendChild(el)});
+ normalIds.forEach(id=>{const b=BUGS[id],unlocked=save.unlocked.includes(id),selected=save.selected===id,starter=id==='ladybug';const el=document.createElement('div');el.className='card'+(selected?' selected':'');const unlockWave=id==='beetle'?20:25,eligible=starter||save.best>=unlockWave;const lockNote='';const leafCost=id==='beetle'?5000:7500;const actions=unlocked?`<button class="btn small green">${selected?'SELECTED':'SELECT'}</button>`:starter?'':eligible?`<button class="btn small leafBugUnlock"><span class="leafCurrencyIcon bbLeafIcon"></span>${leafCost.toLocaleString()}</button>`:`<div class="bugUnlockChoices"><button class="btn small dark" disabled>REACH WAVE ${unlockWave}</button><span>OR</span><button class="btn small goldUnlockBtn"><span class="goldLeafIcon" aria-hidden="true"></span>${EARLY_BUG_GOLD_COST}</button></div>`;el.innerHTML=`<div class="art bugPreview"></div><b>${b.name}</b><p class="muted">${b.desc}</p>${lockNote}${actions}`;const pv=document.createElement('canvas');pv.width=76;pv.height=76;const q=pv.getContext('2d');q.translate(38,41);drawPlayerStyled(q,id,medievalEquipped(id)?44:48,false);el.querySelector('.bugPreview').appendChild(pv);if(unlocked){el.querySelector('button').onclick=()=>{initAudio();save.selected=id;persist();buildBugScreen()}}else if(!starter){const goldBtn=el.querySelector('.goldUnlockBtn'),leafBtn=el.querySelector('.leafBugUnlock');if(goldBtn)goldBtn.onclick=()=>buyStandardBug(id,'gold');if(leafBtn)leafBtn.onclick=()=>buyStandardBug(id,'leaf')}grid.appendChild(el)});
  if(save.legendaryGolden.revealed){const b=BUGS.golden,owned=!!save.legendaryGolden.owned,selected=save.selected==='golden',el=document.createElement('div');el.className='card legendaryBugCard'+(selected?' selected':'');el.innerHTML=`<div class="legendaryKicker">✦ LEGENDARY ✦</div><div class="art bugPreview"></div><b>${b.name}</b><p class="muted">${b.desc}</p>${owned?`<button class="btn small legendarySelect">${selected?'SELECTED':'SELECT'}</button>`:`<div class="legendaryPrice"><button class="btn small legendaryLeafBuy"><span class="leafCurrencyIcon bbLeafIcon"></span>500,000</button><span>OR</span><button class="btn small legendaryGoldBuy"><span class="goldLeafIcon"></span>${LEGENDARY_GOLD_COST}</button></div>`}`;const pv=document.createElement('canvas');pv.width=128;pv.height=128;const q=pv.getContext('2d');q.translate(64,64);drawPlayableBug(q,'golden',60,true);el.querySelector('.bugPreview').appendChild(pv);if(owned)el.querySelector('button').onclick=()=>{save.selected='golden';persist();buildBugScreen();beep(988,.16,.035,'triangle')};else{el.querySelector('.legendaryLeafBuy').onclick=()=>buyLegendary('leaf');el.querySelector('.legendaryGoldBuy').onclick=()=>buyLegendary('gold')}grid.appendChild(el)}else{const mystery=document.createElement('div');mystery.className='card mysteryBugCard locked';mystery.innerHTML=`<div class="mysteryBugMark">?</div><b>???</b><p class="muted">A new bug is waiting somewhere in the garden.</p><button class="btn small dark" disabled>NOT UNLOCKED YET</button>`;grid.appendChild(mystery)}
 }
 function buyStandardBug(id,kind){
@@ -4181,7 +4201,7 @@ function paintUpgradeBuddyIcons(root,choices){
 if(u.id==='endlessRepel'){
  mark.innerHTML='';
  const c=document.createElement('canvas');c.width=72;c.height=72;c.className='buddyUpgradeIcon';mark.appendChild(c);
- const q=c.getContext('2d');q.clearRect(0,0,c.width,c.height);q.translate(36,36);drawUpgradeMosquitoIcon(q,46);
+ const q=c.getContext('2d');q.clearRect(0,0,c.width,c.height);q.translate(36,38);drawUpgradeMosquitoIcon(q,39);
 }else if(u.id==='goldMove'){
  mark.innerHTML='';const c=document.createElement('canvas');c.width=72;c.height=72;c.className='buddyUpgradeIcon';mark.appendChild(c);
  const q=c.getContext('2d');q.clearRect(0,0,c.width,c.height);q.translate(36,36);
@@ -4364,25 +4384,11 @@ function creditsChaseResize(){
  const c=$('creditsChaseCanvas');if(!c)return null;const r=c.getBoundingClientRect(),d=canvasRenderScale(r.width,r.height);
  c.width=Math.max(1,Math.floor(r.width*d));c.height=Math.max(1,Math.floor(r.height*d));const q=c.getContext('2d');q.setTransform(d,0,0,d,0,0);return {c,q,w:r.width,h:r.height,d};
 }
-function creditsLine(q,x1,y1,x2,y2,w=2,c='#25301d'){q.strokeStyle=c;q.lineWidth=w;q.lineCap='round';q.beginPath();q.moveTo(x1,y1);q.lineTo(x2,y2);q.stroke()}
-function creditsEye(q,x,y,r=1.7){q.fillStyle='#180b08';q.beginPath();q.arc(x,y,r+1,0,6.28);q.fill();q.fillStyle='#ee4338';q.beginPath();q.arc(x,y,r,0,6.28);q.fill()}
 function drawCreditsEnemy(q,b,now,lookBack=false){
- const r=b.r,t=now/1000+b.phase,step=Math.sin(t*13)*3,step2=Math.cos(t*12)*3;
- q.save();q.translate(b.x,b.y);q.rotate((lookBack?Math.PI:0)+b.wobble+Math.sin(t*2.8)*.035);q.shadowColor='#0008';q.shadowBlur=5;q.shadowOffsetY=3;
- if(b.kind==='ant'){
-  for(const z of [-1,1]){creditsLine(q,z*3,-2,z*12,-8+step,2);creditsLine(q,z*4,3,z*13,5-step,2);creditsLine(q,z*2,8,z*11,14+step2,2)}
-  q.fillStyle='#6d281f';q.beginPath();q.ellipse(0,8,r*.66,r*.72,0,0,6.28);q.fill();q.fillStyle='#9b3328';q.beginPath();q.arc(0,-3,r*.5,0,6.28);q.fill();q.fillStyle='#722018';q.beginPath();q.arc(0,-r*.85,r*.46,0,6.28);q.fill();creditsLine(q,-3,-r*1.15,-8,-r*1.65,1.4);creditsLine(q,3,-r*1.15,8,-r*1.65,1.4);creditsEye(q,-r*.18,-r*.92);creditsEye(q,r*.18,-r*.92);
- }else if(b.kind==='spider'){
-  for(const z of [-1,1])for(let i=0;i<4;i++){let yy=-10+i*7,w=(i%2?step:-step);creditsLine(q,z*5,yy,z*(r+8),yy+(i-1.5)*4+w,2.5,'#241c2c');creditsLine(q,z*(r+8),yy+(i-1.5)*4+w,z*(r+13),yy+(i-1.5)*8-w*.5,2,'#241c2c')}
-  q.fillStyle='#30253a';q.beginPath();q.ellipse(0,7,r*.78,r*.92,0,0,6.28);q.fill();q.fillStyle='#49334f';q.beginPath();q.arc(0,-6,r*.62,0,6.28);q.fill();creditsEye(q,-r*.2,-9,2.4);creditsEye(q,r*.2,-9,2.4);
- }else if(b.kind==='wasp'){
-  q.globalAlpha=.42;q.fillStyle='#eff7ef';q.beginPath();q.ellipse(-r*.65,-2,r*.65,r*.28,-.6,0,6.28);q.ellipse(r*.65,-2,r*.65,r*.28,.6,0,6.28);q.fill();q.globalAlpha=1;
-  for(const z of [-1,1]){creditsLine(q,z*5,1,z*(r+8),8+step,2.1);creditsLine(q,z*4,9,z*(r+6),17-step,2.1)}
-  q.fillStyle='#e0a622';q.beginPath();q.ellipse(0,7,r*.7,r,0,0,6.28);q.fill();q.fillStyle='#30251b';for(let yy=-2;yy<16;yy+=7)q.fillRect(-r*.62,yy,r*1.24,4);q.fillStyle='#5b371d';q.beginPath();q.arc(0,-r*.7,r*.58,0,6.28);q.fill();creditsEye(q,-r*.2,-r*.78,2);creditsEye(q,r*.2,-r*.78,2);
- }else{
-  for(const z of [-1,1]){creditsLine(q,z*6,-4,z*(r+7),-10+step,2);creditsLine(q,z*7,3,z*(r+9),4-step,2);creditsLine(q,z*5,10,z*(r+7),17+step2,2)}
-  q.fillStyle=b.kind==='beetle'?'#596e39':'#728f3f';q.beginPath();q.moveTo(0,-r);q.quadraticCurveTo(r*.95,-r*.45,r*.8,r*.55);q.quadraticCurveTo(0,r*1.1,-r*.8,r*.55);q.quadraticCurveTo(-r*.95,-r*.45,0,-r);q.fill();q.strokeStyle='#42572b';q.lineWidth=2;q.stroke();creditsLine(q,0,-r*.7,0,r*.6,1.4,'#a6b96b');creditsEye(q,-r*.22,-r*.55);creditsEye(q,r*.22,-r*.55);
- }
+ const t=now/1000+b.phase;
+ q.save();q.translate(b.x,b.y);q.rotate((lookBack?Math.PI:0)+b.wobble+Math.sin(t*2.8)*.035);
+ q.shadowColor='#0008';q.shadowBlur=5;q.shadowOffsetY=3;
+ window.BBRoundedSprites.regular(q,b.kind,b.r,false,t*13);
  q.restore();
 }
 function drawCreditsChaseLadybug(q,x,y,now){
@@ -4457,15 +4463,9 @@ function resetCreditsNameEntrances(){
 }
 
 function paintVictoryBoss(){
- const c=$('victoryBossCanvas');if(!c)return;const q=c.getContext('2d'),w=c.width,h=c.height,rr=92,t=performance.now()/1000;q.clearRect(0,0,w,h);q.save();q.translate(w/2,h/2+8);
- // A cutscene-sized version of the in-game Spore Behemoth silhouette.
- q.lineCap='round';for(const side of [-1,1])for(let i=0;i<3;i++){const sy=-rr*.18+i*rr*.42;q.strokeStyle=i===1?'#6d416f':'#51334f';q.lineWidth=10-i*1.3;q.beginPath();q.moveTo(side*rr*.34,sy);q.quadraticCurveTo(side*rr*(.9+i*.12),sy+rr*.16,side*rr*(1.34+i*.08),sy+rr*(.30+i*.08));q.stroke()}
- q.fillStyle='#3d293c';q.strokeStyle='#241a27';q.lineWidth=4;q.beginPath();q.ellipse(0,rr*.12,rr*.90,rr*.96,0,0,Math.PI*2);q.fill();q.stroke();
- const lobes=[[-.50,-.52,.42],[.05,-.72,.52],[.52,-.45,.38],[-.55,.05,.34],[.50,.12,.31]];for(const m of lobes){q.fillStyle=m[0]>0?'#684169':'#593858';q.beginPath();q.ellipse(m[0]*rr,m[1]*rr,m[2]*rr,m[2]*rr*.58,0,0,Math.PI*2);q.fill();q.strokeStyle='#8e5c87';q.lineWidth=1.7;q.stroke()}
- q.fillStyle='#171319';q.beginPath();q.ellipse(0,rr*.16,rr*.44,rr*.50,0,0,Math.PI*2);q.fill();q.fillStyle='#d4b88f';for(let i=0;i<8;i++){const a=i*Math.PI*2/8+.38,cx=Math.cos(a)*rr*.34,cy=rr*.16+Math.sin(a)*rr*.39;q.save();q.translate(cx,cy);q.rotate(a+1.57);q.beginPath();q.moveTo(-4,0);q.lineTo(0,rr*.17);q.lineTo(4,0);q.fill();q.restore()}
- for(const p of [[-.38,-.22,.09],[.36,-.27,.10],[-.18,-.53,.07],[.22,-.55,.065]]){q.fillStyle='#d27acb';q.beginPath();q.arc(p[0]*rr,p[1]*rr,p[2]*rr,0,Math.PI*2);q.fill();q.fillStyle='#f2b4e9';q.beginPath();q.arc(p[0]*rr-2,p[1]*rr-2,p[2]*rr*.35,0,Math.PI*2);q.fill()}
- for(const m of [[-.72,-.18,.22],[.67,-.05,.25],[-.38,-.72,.18],[.42,-.75,.17]]){const mx=m[0]*rr,my=m[1]*rr,sz=m[2]*rr;q.strokeStyle='#b79a8a';q.lineWidth=5;q.beginPath();q.moveTo(mx,my+sz*.35);q.lineTo(mx,my-sz*.35);q.stroke();q.fillStyle='#815078';q.beginPath();q.ellipse(mx,my-sz*.42,sz*.72,sz*.34,0,0,Math.PI*2);q.fill()}
- q.restore();
+ const c=$('victoryBossCanvas');if(!c)return;
+ const q=c.getContext('2d');q.clearRect(0,0,c.width,c.height);
+ window.BBRoundedSprites.portrait(q,'gardenHeart',true,c.width,c.height,false,16);
 }
 function buildVictorySpores(){const f=$('victorySporeField');if(!f)return;f.innerHTML='';for(let i=0;i<34;i++){const p=document.createElement('i');p.className='victorySpore';p.style.left=((i*37+11)%97)+'%';p.style.top=((i*61+17)%91)+'%';p.style.animationDelay=(-((i%9)*.27))+'s';p.style.animationDuration=(2.2+(i%6)*.31)+'s';p.style.transform='scale('+(0.65+(i%4)*.18)+')';f.appendChild(p)}}
 function startVictorySequence(preview=false,purifyOnly=false){
@@ -4710,7 +4710,7 @@ function goldContinue(){
 function quitRun(){if(game&&!game.over)finish(false,true)}
 
 function line(x1,y1,x2,y2,w=2,col='#171814'){X.strokeStyle=col;X.lineWidth=w;X.lineCap='round';X.beginPath();X.moveTo(x1,y1);X.lineTo(x2,y2);X.stroke()}
-function eye(x,y,r=2.5){X.fillStyle='#160806';X.beginPath();X.arc(x,y,r+1.7,0,6.28);X.fill();X.fillStyle='#ff3b32';X.beginPath();X.arc(x,y,r,0,6.28);X.fill();X.fillStyle='#ffd0a8';X.beginPath();X.arc(x-.7,y-.8,.7,0,6.28);X.fill();/* tiny angry brow */X.strokeStyle='#160806';X.lineWidth=Math.max(1.4,r*.65);X.lineCap='round';X.beginPath();if(x<0){X.moveTo(x-r*1.35,y-r*1.45);X.lineTo(x+r*.55,y-r*.8)}else{X.moveTo(x+r*1.35,y-r*1.45);X.lineTo(x-r*.55,y-r*.8)}X.stroke()}
+function eye(x,y,r=2.5,ctx=X){ctx.fillStyle='#160806';ctx.beginPath();ctx.arc(x,y,r+1.7,0,6.28);ctx.fill();ctx.fillStyle='#ff3b32';ctx.beginPath();ctx.arc(x,y,r,0,6.28);ctx.fill();ctx.fillStyle='#ffd0a8';ctx.beginPath();ctx.arc(x-.7,y-.8,.7,0,6.28);ctx.fill();/* tiny angry brow */ctx.strokeStyle='#160806';ctx.lineWidth=Math.max(1.4,r*.65);ctx.lineCap='round';ctx.beginPath();if(x<0){ctx.moveTo(x-r*1.35,y-r*1.45);ctx.lineTo(x+r*.55,y-r*.8)}else{ctx.moveTo(x+r*1.35,y-r*1.45);ctx.lineTo(x-r*.55,y-r*.8)}ctx.stroke()}
 
 const GARDEN_ROCKS=[[.16,.29,8,5],[.82,.24,6,4],[.73,.66,9,5],[.25,.76,7,4],[.61,.18,5,3],[.45,.86,8,4]];
 const GARDEN_TWIGS=[[.18,.58,.28,.54],[.67,.33,.76,.36],[.38,.22,.43,.17],[.72,.79,.81,.75]];
@@ -4851,6 +4851,10 @@ function drawMosquitoBody(step,step2){
  X.stroke();
 }
 function drawUpgradeMosquitoIcon(ctx,size=46){
+ if(game?.mode==='gold')drawClassicUpgradeMosquitoIcon(ctx,size);
+ else window.BBRoundedSprites.regular(ctx,'mosquito',size*.45,false,0);
+}
+function drawClassicUpgradeMosquitoIcon(ctx,size=46){
  const s=size/14;
  ctx.save();
  ctx.scale(s,s);
@@ -4869,9 +4873,36 @@ function drawUpgradeMosquitoIcon(ctx,size=46){
  ctx.restore();
 }
 
+
+function drawSpiderFace(ctx,r,drawEye){
+ const eyeX=Math.max(2.8,r*.2),eyeR=Math.min(2.4,r*.18);
+ ctx.fillStyle='#49334f';ctx.beginPath();ctx.arc(0,-6,r*.62,0,6.28);ctx.fill();
+ ctx.strokeStyle='#70506f';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(-r*.45,5);ctx.quadraticCurveTo(0,0,r*.45,5);ctx.stroke();
+ drawEye(-eyeX,-9,eyeR,ctx);drawEye(eyeX,-9,eyeR,ctx);
+ ctx.fillStyle='#24192c';ctx.beginPath();ctx.ellipse(0,-6-r*.52,r*.28,r*.115,0,0,6.28);ctx.fill();
+ ctx.fillStyle='#d9d0c2';
+ for(const side of [-1,1]){
+  ctx.beginPath();ctx.moveTo(side*r*.206,-6-r*.465);
+  ctx.quadraticCurveTo(side*r*.267,-6-r*.625,side*r*.032,-6-r*.65);
+  ctx.quadraticCurveTo(side*r*.145,-6-r*.583,side*r*.115,-6-r*.465);
+  ctx.closePath();ctx.fill();
+ }
+}
+function drawWaspAbdomen(ctx,r){
+ ctx.fillStyle='#24130d';ctx.beginPath();ctx.moveTo(-4,7+r*.83);ctx.lineTo(0,7+r*1.47);ctx.lineTo(4,7+r*.83);ctx.closePath();ctx.fill();
+ ctx.fillStyle='#e0a622';ctx.beginPath();ctx.ellipse(0,7,r*.7,r,0,0,6.28);ctx.fill();
+ ctx.fillStyle='#30251b';
+ // Limit each band to the narrower end of the ellipse over its height.
+ for(let y=-2;y<16;y+=7){
+  const edge=Math.max(Math.abs(y-7),Math.abs(y+4-7))/r;
+  const half=r*Math.min(.62,.7*Math.sqrt(Math.max(0,1-edge*edge)));
+  ctx.fillRect(-half,y,half*2,4);
+ }
+}
+
 function drawMedievalEnemyOverlay(ctx,e){
  if(!medievalBundleOwned()||!e||e.boss||e.isBoss)return;
- const r=Math.max(8,e.r||12),s=r/14;
+ const s=e.kind==='mosquito'?1:Math.max(8,e.r||12)/14;
  ctx.save();ctx.scale(s,s);ctx.lineCap='round';ctx.lineJoin='round';
 
  const metal='#676a64',dark='#24241f',gold='#c99a38',red='#91372f',leather='#69462a',green='#445d35';
@@ -4884,20 +4915,23 @@ function drawMedievalEnemyOverlay(ctx,e){
    ctx.beginPath();ctx.moveTo(-5,-9);ctx.quadraticCurveTo(0,-13,5,-9);ctx.lineTo(4,-5);ctx.lineTo(-4,-5);ctx.closePath();ctx.fill();ctx.stroke();band();
    ctx.fillStyle=red;ctx.strokeStyle='#38231f';ctx.lineWidth=1.05;ctx.beginPath();ctx.moveTo(-5,3);ctx.lineTo(0,1);ctx.lineTo(5,3);ctx.lineTo(4,8);ctx.lineTo(-4,8);ctx.closePath();ctx.fill();ctx.stroke();rivet(0,5);
  }else if(e.kind==='mosquito'){
-   // narrow nasal helm and tiny saddle strap; stays clear of wings
+   // Split the helm around the proboscis and keep the strap on the abdomen.
    ctx.fillStyle=metal;ctx.strokeStyle=dark;ctx.lineWidth=1.2;
-   ctx.beginPath();ctx.moveTo(-4,-8);ctx.lineTo(0,-12);ctx.lineTo(4,-8);ctx.lineTo(3,-5);ctx.lineTo(-3,-5);ctx.closePath();ctx.fill();ctx.stroke();
-   ctx.strokeStyle=gold;ctx.beginPath();ctx.moveTo(-3,-7);ctx.lineTo(3,-7);ctx.stroke();
-   ctx.strokeStyle=leather;ctx.lineWidth=1.7;ctx.beginPath();ctx.moveTo(-5,0);ctx.lineTo(5,5);ctx.stroke();rivet(0,2);
+   for(const side of [-1,1]){
+    ctx.beginPath();ctx.moveTo(side*1.25,-6.3);ctx.lineTo(side*3.75,-7.6);ctx.lineTo(side*3.35,-5.1);ctx.lineTo(side*1.25,-5);ctx.closePath();ctx.fill();ctx.stroke();
+   }
+   ctx.strokeStyle=leather;ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(-2.5,1.5);ctx.lineTo(2.5,5.1);ctx.stroke();rivet(0,3.3);
  }else if(e.kind==='spider'){
-   // low crown-like head plate and abdomen cross straps
+   // Set the plate just behind the eyes and fangs.
    ctx.fillStyle=metal;ctx.strokeStyle=dark;ctx.lineWidth=1.3;
-   ctx.beginPath();ctx.moveTo(-6,-8);ctx.lineTo(-3,-12);ctx.lineTo(0,-9.5);ctx.lineTo(3,-12);ctx.lineTo(6,-8);ctx.lineTo(5,-5);ctx.lineTo(-5,-5);ctx.closePath();ctx.fill();ctx.stroke();
+   ctx.beginPath();ctx.moveTo(-6,-4.4);ctx.quadraticCurveTo(0,-1.2,6,-4.4);ctx.lineTo(5,-1);
+   ctx.quadraticCurveTo(0,1,-5,-1);ctx.closePath();ctx.fill();ctx.stroke();
    ctx.strokeStyle=leather;ctx.lineWidth=1.65;ctx.beginPath();ctx.moveTo(-6,2);ctx.lineTo(6,9);ctx.moveTo(6,2);ctx.lineTo(-6,9);ctx.stroke();rivet(0,5.5);
  }else if(e.kind==='wasp'){
    // pointed jousting brow with gold abdomen band
    ctx.fillStyle=metal;ctx.strokeStyle=dark;ctx.lineWidth=1.25;
-   ctx.beginPath();ctx.moveTo(-5,-9);ctx.lineTo(0,-13);ctx.lineTo(5,-9);ctx.lineTo(4,-5);ctx.lineTo(-4,-5);ctx.closePath();ctx.fill();ctx.stroke();band();
+   ctx.beginPath();ctx.moveTo(-4,-14);ctx.lineTo(0,-17.8);ctx.lineTo(4,-14);ctx.closePath();ctx.fill();ctx.stroke();
+   ctx.strokeStyle=gold;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(-2.1,-14.7);ctx.lineTo(2.1,-14.7);ctx.stroke();
    ctx.strokeStyle=gold;ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(-6,4);ctx.lineTo(6,4);ctx.stroke();
    ctx.fillStyle=red;ctx.beginPath();ctx.moveTo(5,1);ctx.lineTo(9,3);ctx.lineTo(7,7);ctx.lineTo(5,6);ctx.closePath();ctx.fill();
  }else if(e.kind==='centipede'){
@@ -4908,13 +4942,13 @@ function drawMedievalEnemyOverlay(ctx,e){
    ctx.beginPath();ctx.moveTo(-5,-10);ctx.quadraticCurveTo(0,-13,5,-10);ctx.lineTo(4,-7);ctx.lineTo(-4,-7);ctx.closePath();ctx.fill();ctx.stroke();
  }else if(e.kind==='stink'){
    // shell rim + small visor
-   ctx.strokeStyle=gold;ctx.lineWidth=1.4;ctx.beginPath();ctx.ellipse(0,2,8.5,10.5,0,0,6.283);ctx.stroke();
+   ctx.strokeStyle=gold;ctx.lineWidth=1.4;ctx.beginPath();ctx.ellipse(0,3,7.3,6.5,0,0,6.283);ctx.stroke();
    ctx.fillStyle=metal;ctx.strokeStyle=dark;ctx.lineWidth=1.25;
-   ctx.beginPath();ctx.moveTo(-5,-9);ctx.quadraticCurveTo(0,-13,5,-9);ctx.lineTo(4,-5);ctx.lineTo(-4,-5);ctx.closePath();ctx.fill();ctx.stroke();band();rivet(-5,3);rivet(5,3);
+   ctx.beginPath();ctx.moveTo(-4,-10.3);ctx.quadraticCurveTo(0,-15.1,4,-10.3);ctx.closePath();ctx.fill();ctx.stroke();rivet(-5,3);rivet(5,3);
  }else{
    // generic regular-bug fallback: compact body-fixed helm and strap
    ctx.fillStyle=metal;ctx.strokeStyle=dark;ctx.lineWidth=1.25;
-   ctx.beginPath();ctx.moveTo(-5,-9);ctx.quadraticCurveTo(0,-13,5,-9);ctx.lineTo(4,-5);ctx.lineTo(-4,-5);ctx.closePath();ctx.fill();ctx.stroke();band();
+   ctx.beginPath();ctx.moveTo(-5,-13.1);ctx.quadraticCurveTo(0,-18.2,5,-13.1);ctx.closePath();ctx.fill();ctx.stroke();
    ctx.strokeStyle=leather;ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(-6,-1);ctx.lineTo(5,6);ctx.stroke();rivet(0,2.5);rivet(4.2,5.1);
  }
  ctx.restore();
@@ -4994,6 +5028,10 @@ function drawGoldUnknownBossCore(e){
  }
  X.restore();
 }
+function drawCicadaRings(r,t){
+ X.strokeStyle='#d9ed9c';X.lineWidth=3;
+ for(let k=1;k<=2;k++){X.beginPath();X.arc(0,0,r*(1.05+k*.18)+Math.sin(t*9)*2,0,6.28);X.stroke()}
+}
 function drawEnemy(e, simpleEffects=DESKTOP_PERF_RENDER||lowStoryFx(), lateStoryFight=false){
  if(game&&game.mode==='gold'&&e){
    if(e.goldBossKey==='goldUnknownBoss'){drawGoldUnknownBossCore(e);return;}
@@ -5001,7 +5039,21 @@ function drawEnemy(e, simpleEffects=DESKTOP_PERF_RENDER||lowStoryFx(), lateStory
  }
  if(e.kind==='moleCricket'&&e.state==='burrowWait')return;
  const margin=e.r*2.7+24;if(e.x+margin<0||e.x-margin>W||e.y+margin<0||e.y-margin>H)return;
- const r=e.r,centiRun=e.kind==='centipede'&&e.state==='centiRun',animMul=e.kind==='centipede'?(centiRun?2.25:1.55):1,t=FRAME_NOW/1000*animMul+e.phase,step=Math.sin(t*13)*3.6,step2=Math.cos(t*12)*3.6;X.save();X.translate(e.x,e.y+(e.kind==='centipede'?Math.sin(t*10)*.25:Math.sin(t*8)*1.2));X.rotate(Math.atan2(game.p.y-e.y,game.p.x-e.x)+Math.PI/2+(e.kind==='hornet'?Math.PI:0)+(e.kind==='centipede'?Math.sin(t*7)*.008:Math.sin(t*5)*.025));
+ const r=e.r,centiRun=e.kind==='centipede'&&e.state==='centiRun',animMul=e.kind==='centipede'?(centiRun?2.25:1.55):1,t=FRAME_NOW/1000*animMul+e.phase,step=Math.sin(t*13)*3.6,step2=Math.cos(t*12)*3.6;
+ let dx=game.p.x-e.x,dy=game.p.y-e.y;
+ const state=e.state;
+ if(state==='dash'||state==='pounce'||state==='pinchStrike'||state==='skyExit'||state==='skyDash'){
+   if(e.vx||e.vy){dx=e.vx;dy=e.vy}
+ }else if(state==='pinchWindup'&&Number.isFinite(e.pinchX)&&Number.isFinite(e.pinchY)){
+   dx=e.pinchX-e.x;dy=e.pinchY-e.y;
+ }else if(state==='weevilWindup'&&Number.isFinite(e.weevilAimX)&&Number.isFinite(e.weevilAimY)){
+   dx=e.weevilAimX-e.x;dy=e.weevilAimY-e.y;
+ }else if(state==='webberWindup'&&Number.isFinite(e.webberX)&&Number.isFinite(e.webberY)){
+   dx=e.webberX-e.x;dy=e.webberY-e.y;
+ }
+ X.save();X.translate(e.x,e.y+(e.kind==='centipede'?Math.sin(t*10)*.25:Math.sin(t*8)*1.2));
+ const heading=Math.atan2(dy,dx);
+ X.rotate(heading+Math.PI/2+(e.kind==='centipede'?Math.sin(t*7)*.008:Math.sin(t*5)*.025));
  if(lateStoryFight&&!simpleEffects&&!e.dying){
    X.fillStyle='#07100940';X.beginPath();X.ellipse(0,r*.40,r*.78,r*.33,0,0,6.283);X.fill();
  }
@@ -5012,6 +5064,19 @@ function drawEnemy(e, simpleEffects=DESKTOP_PERF_RENDER||lowStoryFx(), lateStory
  if(e.hit>0&&!e.dying){X.globalAlpha=.72;if(!lateStoryFight&&(!simpleEffects||e.boss))X.filter='brightness(1.7)'}
  if(simpleEffects||lateStoryFight){X.shadowColor='transparent';X.shadowBlur=0;X.shadowOffsetY=0}
  else{X.shadowColor='#07100988';X.shadowBlur=6;X.shadowOffsetY=5}
+ if(game.mode!=='gold'){
+   const sprites=window.BBRoundedSprites;
+   X.save();
+   const phase=sprites.poseEnemy?.(X,e,heading,FRAME_NOW,t*13)??t*13;
+   const painted=e.boss
+     ?sprites.boss(X,e.kind,r,game.wave===90||game.wave===95,phase)
+     :sprites.regular(X,e.kind,r,!e.isBoss&&medievalBundleOwned(),phase);
+   X.restore();
+   if(painted){
+     if(e.kind==='cicada'&&e.boss)drawCicadaRings(r,t);
+     X.restore();return;
+   }
+ }
  if(e.kind==='mosquito'){
   drawMosquitoBody(step,step2);
  }else if(e.kind==='bigBloodSucker'){
@@ -5041,23 +5106,13 @@ function drawEnemy(e, simpleEffects=DESKTOP_PERF_RENDER||lowStoryFx(), lateStory
   X.strokeStyle='#7e2927';X.lineWidth=1.2;X.beginPath();X.moveTo(0,-rr*1.18);X.lineTo(0,-rr*1.66);X.stroke();X.lineCap='butt';
  }else if(e.kind==='ant'){
   for(let side of [-1,1]){line(side*3,-2,side*13,-8+step,2);line(side*4,3,side*14,5-step,2);line(side*2,8,side*12,14+step2,2)}
-  X.fillStyle='#6d281f';X.beginPath();X.ellipse(0,8,r*.66,r*.72,0,0,6.28);X.fill();X.fillStyle='#9b3328';X.beginPath();X.arc(0,-3,r*.5,0,6.28);X.fill();X.fillStyle='#722018';X.beginPath();X.arc(0,-r*.85,r*.46,0,6.28);X.fill();line(-3,-r*1.15,-8,-r*1.7,1.5);line(3,-r*1.15,8,-r*1.7,1.5);eye(-r*.18,-r*.92,2);eye(r*.18,-r*.92,2);
+  X.fillStyle='#6d281f';X.beginPath();X.ellipse(0,8,r*.66,r*.72,0,0,6.28);X.fill();X.fillStyle='#9b3328';X.beginPath();X.arc(0,-3,r*.5,0,6.28);X.fill();X.fillStyle='#722018';X.beginPath();X.arc(0,-r*.85,r*.46,0,6.28);X.fill();line(-3,-r*1.15,-8,-r*1.7,1.5);line(3,-r*1.15,8,-r*1.7,1.5);
+  const eyeR=Math.min(2,r*.156);eye(-r*.216,-r*.92,eyeR);eye(r*.216,-r*.92,eyeR);
   X.fillStyle='#2a0c09';X.beginPath();X.moveTo(-3,-r*1.18);X.lineTo(0,-r*1.5);X.lineTo(3,-r*1.18);X.fill();
  }else if(e.kind==='spider'||e.kind==='queenSpider'){
   for(let side of [-1,1])for(let i=0;i<4;i++){let yy=-10+i*7,w=(i%2?step:-step);line(side*5,yy,side*(r+8),yy+(i-1.5)*4+w,2.5,'#241c2c');line(side*(r+8),yy+(i-1.5)*4+w,side*(r+13),yy+(i-1.5)*8-w*.5,2,'#241c2c')}
   X.fillStyle='#30253a';X.beginPath();X.ellipse(0,7,r*.78,r*.92,0,0,6.28);X.fill();
-   if(e.kind==='spider'){
-     X.save();X.translate(0,-2.5);X.scale(1,-1);
-     X.fillStyle='#49334f';X.beginPath();X.arc(0,-6,r*.62,0,6.28);X.fill();
-     eye(-r*.2,-9,2.4);eye(r*.2,-9,2.4);
-     X.strokeStyle='#70506f';X.lineWidth=2;X.beginPath();X.moveTo(-r*.45,5);X.quadraticCurveTo(0,0,r*.45,5);X.stroke();
-     X.fillStyle='#d9d0c2';X.beginPath();X.moveTo(-4,-3);X.lineTo(-1,2);X.lineTo(0,-4);X.moveTo(4,-3);X.lineTo(1,2);X.lineTo(0,-4);X.fill();
-     X.restore();
-   }else{
-     X.fillStyle='#49334f';X.beginPath();X.arc(0,-6,r*.62,0,6.28);X.fill();eye(-r*.2,-9,2.4);eye(r*.2,-9,2.4);
-     X.strokeStyle='#70506f';X.lineWidth=2;X.beginPath();X.moveTo(-r*.45,5);X.quadraticCurveTo(0,0,r*.45,5);X.stroke();
-     X.fillStyle='#d9d0c2';X.beginPath();X.moveTo(-4,-3);X.lineTo(-1,2);X.lineTo(0,-4);X.moveTo(4,-3);X.lineTo(1,2);X.lineTo(0,-4);X.fill();
-   }
+  drawSpiderFace(X,r,eye);
  }else if(e.kind==='gardenHeart'){
   // THE SPORE BEHEMOTH: a living fungal mass, no flower or plant anatomy.
   const rr=r*1.18,pulse=1+Math.sin(t*3.2)*.025;
@@ -5099,7 +5154,7 @@ function drawEnemy(e, simpleEffects=DESKTOP_PERF_RENDER||lowStoryFx(), lateStory
   X.fillStyle='#539f98';X.beginPath();X.arc(0,-rr*.72,rr*.48,0,6.28);X.fill();
   X.fillStyle='#bceee5';X.beginPath();X.arc(-rr*.24,-rr*.78,rr*.18,0,6.28);X.arc(rr*.24,-rr*.78,rr*.18,0,6.28);X.fill();eye(-rr*.24,-rr*.79,2.7);eye(rr*.24,-rr*.79,2.7);
   line(-rr*.12,-rr*1.02,-rr*.34,-rr*1.42,1.5,'#286b67');line(rr*.12,-rr*1.02,rr*.34,-rr*1.42,1.5,'#286b67');
-  X.strokeStyle='#b9eee6';X.lineWidth=1.6;for(let side of [-1,1]){X.beginPath();X.moveTo(side*rr*.22,-rr*.12);X.lineTo(side*rr*1.48,-rr*.42);X.stroke();X.beginPath();X.moveTo(side*rr*.18,rr*.15);X.lineTo(side*rr*1.25,rr*.48);X.stroke()}
+  X.strokeStyle='#b9eee6';X.lineWidth=1.6;for(let side of [-1,1]){X.beginPath();X.moveTo(side*rr*.22,-rr*.12);X.lineTo(side*rr*1.50,rr*.01);X.stroke();X.beginPath();X.moveTo(side*rr*.18,rr*.15);X.lineTo(side*rr*1.25,rr*.15);X.stroke()}
  }else if(e.kind==='cicada'){
   // THUNDER CICADA: broad cicada body, oversized clear wings, blunt head and electric markings.
   const rr=r*1.12;
@@ -5138,9 +5193,9 @@ function drawEnemy(e, simpleEffects=DESKTOP_PERF_RENDER||lowStoryFx(), lateStory
     X.fillStyle='#8f739c';X.beginPath();X.ellipse(side*rr*.72,-rr*.12,rr*.78,rr*.62,side*(.42+flutter),0,6.28);X.fill();
     X.fillStyle='#705b80';X.beginPath();X.ellipse(side*rr*.62,rr*.48,rr*.60,rr*.44,side*(.25-flutter),0,6.28);X.fill();
     // Wing eyespots and soft markings.
+    X.strokeStyle='#b99bc1';X.lineWidth=1.5;X.beginPath();X.moveTo(side*rr*.16,0);X.lineTo(side*rr*1.28,-rr*.28);X.stroke();
     X.fillStyle='#cbb2d0';X.beginPath();X.arc(side*rr*.82,-rr*.18,rr*.16,0,6.28);X.fill();
     X.fillStyle='#55435f';X.beginPath();X.arc(side*rr*.82,-rr*.18,rr*.075,0,6.28);X.fill();
-    X.strokeStyle='#b99bc1';X.lineWidth=1.5;X.beginPath();X.moveTo(side*rr*.16,0);X.lineTo(side*rr*1.28,-rr*.28);X.stroke();
   }
   X.globalAlpha=1;
   // Thick fuzzy abdomen/thorax.
@@ -5189,9 +5244,11 @@ function drawEnemy(e, simpleEffects=DESKTOP_PERF_RENDER||lowStoryFx(), lateStory
   const rr=r;
   X.globalAlpha=.45;X.fillStyle='#e8f2e9';X.beginPath();X.ellipse(-rr*.65,-2,rr*.65,rr*.28,-.6,0,6.28);X.ellipse(rr*.65,-2,rr*.65,rr*.28,.6,0,6.28);X.fill();X.globalAlpha=1;
   for(let side of [-1,1]){line(side*5,1,side*(rr+8),8+step,2.3);line(side*4,9,side*(rr+6),17-step,2.3)}
-  X.fillStyle='#e0a622';X.beginPath();X.ellipse(0,7,rr*.7,rr,0,0,6.28);X.fill();X.fillStyle='#30251b';for(let yy=-2;yy<16;yy+=7)X.fillRect(-rr*.62,yy,rr*1.24,4);
-  X.fillStyle='#5b371d';X.beginPath();X.arc(0,-rr*.7,rr*.58,0,6.28);X.fill();eye(-rr*.2,-rr*.78,2.4);eye(rr*.2,-rr*.78,2.4);line(-4,-rr*1.05,-10,-rr*1.55,1.7);line(4,-rr*1.05,10,-rr*1.55,1.7);
-  X.fillStyle='#24130d';X.beginPath();X.moveTo(-5,-rr*.95);X.lineTo(0,-rr*1.25);X.lineTo(5,-rr*.95);X.fill();X.beginPath();X.moveTo(-4,rr*1.0);X.lineTo(0,rr*1.45);X.lineTo(4,rr*1.0);X.fill();
+  drawWaspAbdomen(X,rr);
+  X.fillStyle='#5b371d';X.beginPath();X.arc(0,-rr*.7,rr*.58,0,6.28);X.fill();
+  const eyeR=Math.min(2.4,rr*.178);eye(-rr*.233,-rr*.78,eyeR);eye(rr*.233,-rr*.78,eyeR);
+  line(-4,-rr*1.05,-10,-rr*1.55,1.7);line(4,-rr*1.05,10,-rr*1.55,1.7);
+  X.fillStyle='#24130d';X.beginPath();X.moveTo(-5,-rr*.95);X.lineTo(0,-rr*1.25);X.lineTo(5,-rr*.95);X.fill();
  }else if(e.kind==='centipede'){
   // Long armored red centipede silhouette with many independently stepping legs.
   const segN=7;
@@ -5382,10 +5439,14 @@ function drawEnemy(e, simpleEffects=DESKTOP_PERF_RENDER||lowStoryFx(), lateStory
     X.fillStyle='#a94439';X.beginPath();X.arc(side*rr*.24,-rr*.54,3.3,0,6.28);X.fill();
     X.fillStyle='#d66b4c';X.beginPath();X.arc(side*rr*.09,-rr*.48,2.7,0,6.28);X.fill();
   }
-  // Large downward fangs.
+  // Both fangs hook inward from the lip in front of the eyes.
+  X.fillStyle='#1d171f';X.beginPath();X.ellipse(0,-rr*.813,rr*.31,rr*.105,0,0,6.28);X.fill();
   X.fillStyle='#d2b38e';
-  X.beginPath();X.moveTo(-rr*.22,-rr*.30);X.quadraticCurveTo(-rr*.30,rr*.02,-rr*.10,rr*.15);X.lineTo(-rr*.06,-rr*.22);X.closePath();X.fill();
-  X.beginPath();X.moveTo(rr*.22,-rr*.30);X.quadraticCurveTo(rr*.30,rr*.02,rr*.10,rr*.15);X.lineTo(rr*.06,-rr*.22);X.closePath();X.fill();
+  for(const side of [-1,1]){
+    X.beginPath();X.moveTo(side*rr*.226,-rr*.764);
+    X.quadraticCurveTo(side*rr*.32,-rr*.923,side*rr*.042,-rr*.942);
+    X.quadraticCurveTo(side*rr*.174,-rr*.885,side*rr*.121,-rr*.764);X.closePath();X.fill();
+  }
  }else if(e.kind==='rootBorer'){
   // ROOT BORER: heavy wood-boring beetle with bark armor, root-like legs, and huge digging mandibles.
   const rr=r*1.10;
@@ -5533,7 +5594,7 @@ function drawEnemy(e, simpleEffects=DESKTOP_PERF_RENDER||lowStoryFx(), lateStory
    
    
    
-   if(e.kind==='cicada'){X.strokeStyle='#d9ed9c';X.lineWidth=3;for(let k=1;k<=2;k++){X.beginPath();X.arc(0,0,rr*(1.05+k*.18)+Math.sin(t*9)*2,0,6.28);X.stroke()}}
+   if(e.kind==='cicada')drawCicadaRings(rr,t);
    
    
    
@@ -6176,25 +6237,14 @@ function gardenBookBossRadius(k){
 }
 function renderGardenPlayable(canvas,id){
  const q=canvas.getContext('2d');q.clearRect(0,0,canvas.width,canvas.height);
- q.save();q.translate(canvas.width/2,canvas.height/2+4);drawPlayableBug(q,id,68,false);q.restore();
+ q.save();q.translate(canvas.width/2,canvas.height/2+4);drawPlayableBug(q,id,60,false);q.restore();
 }
 function renderGardenEnemy(canvas,id,isBoss){
- const q=canvas.getContext('2d');q.clearRect(0,0,canvas.width,canvas.height);
- // drawEnemy uses the arena renderer and its helper drawing functions. Render once on the hidden
- // arena, then copy that exact artwork into the journal thumbnail.
- const oldGame=game,oldFrame=FRAME_NOW;
- try{
-  const cx=W/2,cy=H/2,r=isBoss?gardenBookBossRadius(id):16;
-  game={p:{x:cx,y:cy+150},wave:20,enemies:[],mode:'story'};
-  FRAME_NOW=performance.now();
-  X.clearRect(0,0,W,H);
-  drawEnemy({x:cx,y:cy,r,kind:id,boss:!!isBoss,phase:.37,hit:0,state:'chase',invuln:0});
-  const crop=Math.max(74,r+30),sx=(cx-crop)*D,sy=(cy-crop)*D,sw=crop*2*D;
-  q.drawImage(C,sx,sy,sw,sw,0,0,canvas.width,canvas.height);
-  X.clearRect(0,0,W,H);
- }catch(err){
-  q.fillStyle='#334b31';q.font='900 46px system-ui';q.textAlign='center';q.textBaseline='middle';q.fillText('?',canvas.width/2,canvas.height/2);
- }finally{game=oldGame;FRAME_NOW=oldFrame}
+ const q=canvas.getContext('2d');
+ q.clearRect(0,0,canvas.width,canvas.height);
+ if(window.BBRoundedSprites.portrait(q,id,isBoss,canvas.width,canvas.height,!isBoss&&medievalBundleOwned()))return;
+ q.fillStyle='#334b31';q.font='900 46px system-ui';q.textAlign='center';q.textBaseline='middle';
+ q.fillText('?',canvas.width/2,canvas.height/2);
 }
 function buildGardenBook(tab=gardenBookTab){
  syncGardenDiscoveryFromProgress();gardenBookTab=tab;
@@ -6460,31 +6510,11 @@ function resizeTitleGarden(){
  drawTitleTexture(titleTextureContext,width,height);
  titleNeedsPaint=true;
 }
-function titleLine(x1,y1,x2,y2,w=2,c='#25301d'){TG.strokeStyle=c;TG.lineWidth=w;TG.lineCap='round';TG.beginPath();TG.moveTo(x1,y1);TG.lineTo(x2,y2);TG.stroke()}
-function titleEye(x,y,r=1.7){TG.fillStyle='#180b08';TG.beginPath();TG.arc(x,y,r+1,0,6.28);TG.fill();TG.fillStyle='#ee4338';TG.beginPath();TG.arc(x,y,r,0,6.28);TG.fill()}
 function drawTitleBug(b,now){
- const r=b.r,t=now/1000+b.phase,step=Math.sin(t*13)*3,step2=Math.cos(t*12)*3;
- TG.save();TG.translate(b.x,b.y);TG.rotate(Math.PI+b.wobble+Math.sin(t*2.8)*.035);TG.shadowColor='#11241266';TG.shadowBlur=5;TG.shadowOffsetY=4;
- if(b.kind==='ant'){
-  for(const s of [-1,1]){titleLine(s*3,-2,s*12,-8+step,2);titleLine(s*4,3,s*13,5-step,2);titleLine(s*2,8,s*11,14+step2,2)}
-  TG.fillStyle='#6d281f';TG.beginPath();TG.ellipse(0,8,r*.66,r*.72,0,0,6.28);TG.fill();TG.fillStyle='#9b3328';TG.beginPath();TG.arc(0,-3,r*.5,0,6.28);TG.fill();TG.fillStyle='#722018';TG.beginPath();TG.arc(0,-r*.85,r*.46,0,6.28);TG.fill();titleLine(-3,-r*1.15,-8,-r*1.65,1.4);titleLine(3,-r*1.15,8,-r*1.65,1.4);titleEye(-r*.18,-r*.92);titleEye(r*.18,-r*.92);
- }else if(b.kind==='spider'){
-  for(const s of [-1,1])for(let i=0;i<4;i++){let yy=-10+i*7,w=(i%2?step:-step);titleLine(s*5,yy,s*(r+8),yy+(i-1.5)*4+w,2.5,'#241c2c');titleLine(s*(r+8),yy+(i-1.5)*4+w,s*(r+13),yy+(i-1.5)*8-w*.5,2,'#241c2c')}
-  TG.fillStyle='#30253a';TG.beginPath();TG.ellipse(0,7,r*.78,r*.92,0,0,6.28);TG.fill();
-  TG.save();TG.translate(0,-2.5);TG.scale(1,-1);
-  TG.fillStyle='#49334f';TG.beginPath();TG.arc(0,-6,r*.62,0,6.28);TG.fill();
-  titleEye(-r*.2,-9,2.4);titleEye(r*.2,-9,2.4);
-  TG.strokeStyle='#70506f';TG.lineWidth=2;TG.beginPath();TG.moveTo(-r*.45,5);TG.quadraticCurveTo(0,0,r*.45,5);TG.stroke();
-  TG.fillStyle='#d9d0c2';TG.beginPath();TG.moveTo(-4,-3);TG.lineTo(-1,2);TG.lineTo(0,-4);TG.moveTo(4,-3);TG.lineTo(1,2);TG.lineTo(0,-4);TG.fill();
-  TG.restore();
- }else if(b.kind==='wasp'){
-  TG.globalAlpha=.42;TG.fillStyle='#eff7ef';TG.beginPath();TG.ellipse(-r*.65,-2,r*.65,r*.28,-.6,0,6.28);TG.ellipse(r*.65,-2,r*.65,r*.28,.6,0,6.28);TG.fill();TG.globalAlpha=1;
-  for(const s of [-1,1]){titleLine(s*5,1,s*(r+8),8+step,2.1);titleLine(s*4,9,s*(r+6),17-step,2.1)}
-  TG.fillStyle='#e0a622';TG.beginPath();TG.ellipse(0,7,r*.7,r,0,0,6.28);TG.fill();TG.fillStyle='#30251b';for(let yy=-2;yy<16;yy+=7)TG.fillRect(-r*.62,yy,r*1.24,4);TG.fillStyle='#5b371d';TG.beginPath();TG.arc(0,-r*.7,r*.58,0,6.28);TG.fill();titleEye(-r*.2,-r*.78,2);titleEye(r*.2,-r*.78,2);
- }else{
-  for(const s of [-1,1]){titleLine(s*6,-4,s*(r+7),-10+step,2);titleLine(s*7,3,s*(r+9),4-step,2);titleLine(s*5,10,s*(r+7),17+step2,2)}
-  TG.fillStyle=b.kind==='beetle'?'#596e39':'#728f3f';TG.beginPath();TG.moveTo(0,-r);TG.quadraticCurveTo(r*.95,-r*.45,r*.8,r*.55);TG.quadraticCurveTo(0,r*1.1,-r*.8,r*.55);TG.quadraticCurveTo(-r*.95,-r*.45,0,-r);TG.fill();TG.strokeStyle='#42572b';TG.lineWidth=2;TG.stroke();titleLine(0,-r*.7,0,r*.6,1.4,'#a6b96b');titleEye(-r*.22,-r*.55);titleEye(r*.22,-r*.55);
- }
+ const t=now/1000+b.phase;
+ TG.save();TG.translate(b.x,b.y);TG.rotate(Math.PI+b.wobble+Math.sin(t*2.8)*.035);
+ TG.shadowColor='#11241266';TG.shadowBlur=5;TG.shadowOffsetY=4;
+ window.BBRoundedSprites.regular(TG,b.kind,b.r,false,t*13);
  TG.restore();
 }
 function spawnTitleBug(initial=false, xOverride=null, speedOverride=null){
@@ -6493,24 +6523,10 @@ function spawnTitleBug(initial=false, xOverride=null, speedOverride=null){
  titleBugs.push({kind,r,x:xOverride??(24+Math.random()*Math.max(20,w-48)),y:initial?(-30-Math.random()*h*.25):-38,speed:speedOverride??(48+Math.random()*24),drift:(Math.random()-.5)*10,phase:Math.random()*6.28,wobble:(Math.random()-.5)*.12});
 }
 function drawTitleBuddy(x,y,now,lookBack=false){
- const r=17,t=now/1000,step=Math.sin(t*15)*3.2;
- TG.save();TG.translate(x,y);TG.scale(.8,.8);TG.rotate(lookBack?Math.sin(t*5)*.16:0);TG.shadowColor='#10241077';TG.shadowBlur=6;TG.shadowOffsetY=4;
- // legs
- for(const side of [-1,1]){
-  titleLine(side*7,-7,side*(r+8),-13+step,2.2,'#24130f');
-  titleLine(side*8,1,side*(r+10),2-step,2.2,'#24130f');
-  titleLine(side*7,9,side*(r+7),16+step,2.2,'#24130f');
- }
- // red wing shell, facing downward
- TG.fillStyle='#ef4338';TG.beginPath();TG.ellipse(0,2,r*.95,r*1.08,0,0,6.28);TG.fill();
- TG.strokeStyle='#8f211e';TG.lineWidth=2;TG.stroke();
- titleLine(0,-12,0,17,2,'#451713');
- TG.fillStyle='#1b1715';for(const [sx,sy,sr] of [[-7,-5,3.4],[7,-5,3.4],[-8,6,3],[8,6,3],[-5,14,2.7],[5,14,2.7]]){TG.beginPath();TG.arc(sx,sy,sr,0,6.28);TG.fill()}
- // head at the front (bottom) while fleeing downscreen
- TG.fillStyle='#272321';TG.beginPath();TG.ellipse(0,19,r*.68,r*.48,0,0,6.28);TG.fill();
- titleLine(-5,21,-11,29+(lookBack?-6:0),1.5,'#24130f');titleLine(5,21,11,29+(lookBack?-6:0),1.5,'#24130f');
- // glance behind: eyes shift toward the top of the screen
- const ey=lookBack?16:20;TG.fillStyle='#fff';TG.beginPath();TG.arc(-5,ey,2.8,0,6.28);TG.arc(5,ey,2.8,0,6.28);TG.fill();TG.fillStyle='#111';TG.beginPath();TG.arc(-5,ey-(lookBack?1.4:0),1.25,0,6.28);TG.arc(5,ey-(lookBack?1.4:0),1.25,0,6.28);TG.fill();
+ const t=now/1000;
+ TG.save();TG.translate(x,y);TG.rotate(Math.PI+(lookBack?Math.sin(t*5)*.16:0));
+ TG.shadowColor='#10241077';TG.shadowBlur=6;TG.shadowOffsetY=4;
+ drawPlayableBug(TG,'ladybug',37,false,t*15,1);
  TG.restore();
 }
 function drawTitleTexture(ctx,w,h){
@@ -6605,23 +6621,12 @@ addEventListener('pageshow',tryStartTitleMusic,{once:true});
 ['pointerdown','touchstart','click'].forEach(ev=>document.addEventListener(ev,tryStartTitleMusic,{passive:true,once:true}));
 
 function paintHelpGameIcons(){
- document.querySelectorAll('canvas[data-help-bug]').forEach(c=>{const q=c.getContext('2d'),k=c.dataset.helpBug;q.clearRect(0,0,64,64);q.save();q.translate(32,32);q.lineCap='round';q.lineJoin='round';
- const ln=(x1,y1,x2,y2,w=3,col='#30251b')=>{q.strokeStyle=col;q.lineWidth=w;q.beginPath();q.moveTo(x1,y1);q.lineTo(x2,y2);q.stroke()};
- const eye=(x,y,r=3)=>{q.fillStyle='#f8f3df';q.beginPath();q.arc(x,y,r,0,Math.PI*2);q.fill();q.fillStyle='#191713';q.beginPath();q.arc(x+.6,y+.4,r*.42,0,Math.PI*2);q.fill()};
- if(k==='hornet'){
-  // Match the dedicated Hornet boss art used in gameplay.
-  q.globalAlpha=.48;q.fillStyle='#e7f3e9';q.strokeStyle='#aabdaf';q.lineWidth=1;
-  for(const z of [-1,1]){q.beginPath();q.ellipse(z*16,-5,16,5.5,z*.48,0,Math.PI*2);q.fill();q.stroke();q.beginPath();q.ellipse(z*14,4,13,4,z*.22,0,Math.PI*2);q.fill();q.stroke()}q.globalAlpha=1;
-  for(const z of [-1,1]){ln(z*6,0,z*22,7,2.5,'#38251a');ln(z*22,7,z*27,14,2,'#38251a');ln(z*6,8,z*21,17,2.5,'#38251a')}
-  q.fillStyle='#d99b1c';q.beginPath();q.ellipse(0,10,14,21,0,0,Math.PI*2);q.fill();q.strokeStyle='#4a2c16';q.lineWidth=1.8;q.stroke();q.fillStyle='#332117';for(let y=1;y<23;y+=7)q.fillRect(-12,y,24,3.2);
-  q.fillStyle='#5a351d';q.beginPath();q.ellipse(0,-7,14,10,0,0,Math.PI*2);q.fill();q.fillStyle='#6d4020';q.beginPath();q.ellipse(0,-19,13,9,0,0,Math.PI*2);q.fill();eye(-5,-20,3);eye(5,-20,3);ln(-4,-26,-11,-32,1.8,'#392116');ln(4,-26,11,-32,1.8,'#392116');
-  q.fillStyle='#2b1710';for(const z of [-1,1]){q.beginPath();q.moveTo(z*4,-25);q.lineTo(z*10,-29);q.lineTo(z*7,-22);q.closePath();q.fill()}q.fillStyle='#24130d';q.beginPath();q.moveTo(-3,29);q.lineTo(0,38);q.lineTo(3,29);q.closePath();q.fill();
- }else{
-  q.strokeStyle='#29231d';q.lineWidth=2.5;for(const z of [-1,1]){ln(z*3,-1,z*17,-9,2.3);ln(z*3,5,z*18,10,2.3);ln(z*2,11,z*14,21,2.1)}
-  q.globalAlpha=.42;q.fillStyle='#dbe8df';q.beginPath();q.ellipse(-10,-4,11,5,-.55,0,Math.PI*2);q.ellipse(10,-4,11,5,.55,0,Math.PI*2);q.fill();q.globalAlpha=1;
-  q.fillStyle='#6c5d4d';q.beginPath();q.ellipse(0,8,7,15,0,0,Math.PI*2);q.fill();q.fillStyle='#3b3028';q.beginPath();q.arc(0,-8,7,0,Math.PI*2);q.fill();eye(-2.5,-9,1.7);eye(2.5,-9,1.7);ln(-2,-14,-7,-21,1.5);ln(2,-14,7,-21,1.5);ln(0,-15,0,-28,2,'#30251b');
- }
- q.restore()})}
+ document.querySelectorAll('canvas[data-help-bug]').forEach(c=>{
+   const q=c.getContext('2d'),kind=c.dataset.helpBug;
+   q.clearRect(0,0,c.width,c.height);
+   window.BBRoundedSprites.portrait(q,kind,kind==='hornet',c.width,c.height,false,5);
+ });
+}
 paintHelpGameIcons();buildBugScreen();buildShop();buildSettings();buildTestWaveSelector();refreshHomeMenu();
 const bbHasRecovery=!!loadRunRecovery();
 if(bbHasRecovery){restoreRecoveredRun()}else{let bbFirstHelpSeen=false;try{bbFirstHelpSeen=localStorage.getItem(FIRSTHELPKEY)==='1'}catch(e){}if(!bbFirstHelpSeen){stopTitleGardenLoop();showGameUI(false);screen('firstHelp')}}
@@ -6974,7 +6979,7 @@ const S=window.show;if(typeof S==='function')window.show=function(){const o=S.ap
 </script>
 
 
-<script src="mobile-game.js?v=19.1.0-ios.16"></script>
+<script src="mobile-game.js?v=19.1.0-ios.20"></script>
 <script src="native-store.js?v=19.1.0-ios.5"></script>
 <script src="mobile-ui.js?v=19.1.0-ios.10"></script>
 </body>
