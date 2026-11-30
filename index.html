@@ -1335,6 +1335,7 @@ body.g159 #upgrade .choice .buddyUpgradeIcon{
 .achievementClaimFx{position:fixed;inset:0;z-index:3100;display:block;pointer-events:none;contain:layout paint}
 </style>
 <link rel="stylesheet" href="mobile.css?v=19.1.0-ios.28">
+<link rel="stylesheet" href="menu-themes.css?v=19.1.0-ios.29">
 </head>
 <body>
 <div id="gameStage" aria-label="Garden arena">
@@ -1390,7 +1391,7 @@ body.g159 #upgrade .choice .buddyUpgradeIcon{
     <div class="muted homeBestFancy">BEST WAVE&nbsp; <b id="homeBest">0</b><span id="endlessBestWrap" class="hidden"> &nbsp;•&nbsp; MOSQUITO MODE&nbsp; <b id="homeEndlessBest">0</b></span></div>
   </div>
   <div class="homeFooter">
-    <div class="versionCorner" aria-hidden="true">v19.1.0-ios.28</div>
+    <div class="versionCorner" aria-hidden="true">v19.1.0-ios.29</div>
     <button id="homeCreditsBtn" class="btn dark small hidden" data-action="credits" aria-label="Credits">CREDITS</button>
     <button id="globalSettingsBtn" class="btn dark small" data-action="settings" aria-label="Settings">SETTINGS</button>
   </div>
@@ -1442,11 +1443,32 @@ body.g159 #upgrade .choice .buddyUpgradeIcon{
    <div class="gardenBookProgress"><span id="gardenBookFound">0</span> / <span id="gardenBookTotal">0</span> DISCOVERED</div>
   </div>
   <div class="gardenTabs">
-   <button class="gardenTab active" data-book-tab="playable">PLAYABLE BUGS</button>
-   <button class="gardenTab" data-book-tab="enemy">GARDEN BUGS</button>
-   <button class="gardenTab" data-book-tab="boss">BOSSES</button>
+   <button class="gardenTab active" type="button" data-book-tab="playable" aria-pressed="true">PLAYABLE BUGS</button>
+   <button class="gardenTab" type="button" data-book-tab="enemy" aria-pressed="false">GARDEN BUGS</button>
+   <button class="gardenTab" type="button" data-book-tab="boss" aria-pressed="false">BOSSES</button>
+   <button class="gardenTab" type="button" data-book-tab="themes" aria-controls="gardenThemes" aria-pressed="false">THEMES</button>
   </div>
   <div id="gardenBookGrid" class="gardenBookGrid"></div>
+  <div id="gardenThemes" class="hidden">
+   <div class="gardenThemePreview">
+    <div>
+     <div class="gardenThemeKicker">MENU PREVIEW</div>
+     <div id="gardenThemeStatus" aria-live="polite">
+      <h3 id="gardenThemeName"></h3><p id="gardenThemeGoal"></p>
+     </div>
+     <button id="gardenThemeEquip" class="gardenThemeEquip" type="button"></button>
+    </div>
+    <div id="gardenThemeArt" class="gardenThemeArt" role="img">
+     <div class="gardenThemeMini" aria-hidden="true">
+      <b>WAVE 4 CLEAR!</b><small>Choose one upgrade</small>
+      <span>Garden Sprint<i class="leafCurrencyIcon bbLeafIcon"></i></span>
+      <span>Leaf Forager<i class="leafCurrencyIcon bbLeafIcon"></i></span>
+      <span>Clover Heart<i class="bbIcon bbHeartIcon"></i></span>
+     </div>
+    </div>
+   </div>
+   <div id="gardenThemeGrid" class="gardenThemeGrid" role="group" aria-label="Menu themes"></div>
+  </div>
   <button class="btn dark gardenBookBack" data-action="home">BACK TO GARDEN</button>
  </div>
 </section>
@@ -1478,10 +1500,11 @@ body.g159 #upgrade .choice .buddyUpgradeIcon{
   <h2>HOW TO PLAY</h2>
   <p class="firstHelpIntro">A few things to know before your first run.</p>
   <div class="firstHelpSteps">
-   <div class="firstHelpStep"><div class="firstHelpNum">1</div><div><strong>Move &amp; Dodge</strong><p>Tap or drag to guide your bug. Attacks are automatic. Choose Thumbstick in Settings if you prefer. When the controls sit beside or below the arena, use the thumbstick to move.</p></div></div>
-   <div class="firstHelpStep"><div class="firstHelpNum">2</div><div><strong>Attacks Are Automatic</strong><p>Your bug automatically attacks the <b>closest enemy</b>, so focus on positioning and staying alive.</p></div></div>
-   <div class="firstHelpStep"><div class="firstHelpNum">3</div><div><strong>Collect &amp; Save Leaves</strong><p><span class="leafCurrencyIcon bbLeafIcon" aria-hidden="true"></span>Leaves carry over between runs. Pick them up and save them — you will need a lot of them.</p></div></div>
-   <div class="firstHelpStep"><div class="firstHelpNum">4</div><div><strong>Permanent Upgrades Matter</strong><p>Spend saved Leaves on <span class="firstHelpImportant">Permanent Upgrades</span> between runs. They are a big part of getting farther.</p></div></div>
+   <div class="firstHelpStep"><div class="firstHelpNum" aria-hidden="true">1</div><div><strong>Move &amp; Dodge</strong><p><span class="bbDesktopHelp">Click or drag to move, or choose <b>WASD</b> in Settings.</span><span class="bbTouchHelp">Tap or drag in the arena. Use the <b>thumb stick</b> when the controls have their own pane, or turn it on in Settings.</span></p></div></div>
+   <div class="firstHelpStep"><div class="firstHelpNum" aria-hidden="true">2</div><div><strong>Automatic Attacks</strong><p>Your bug aims at the <b>closest enemy</b> and attacks on its own.</p></div></div>
+   <div class="firstHelpStep"><div class="firstHelpNum" aria-hidden="true">3</div><div><strong class="firstHelpIconTitle"><span class="leafCurrencyIcon bbLeafIcon" aria-hidden="true"></span>Save Leaves</strong><p>Keep the Leaves you pick up in Story Mode, even if you quit the run.</p></div></div>
+   <div class="firstHelpStep"><div class="firstHelpNum" aria-hidden="true">4</div><div><strong>Get Stronger</strong><p>Spend saved Leaves in the <b class="firstHelpImportant">Upgrades</b> menu for permanent boosts.</p></div></div>
+   <div class="firstHelpStep firstHelpThemes"><img class="firstHelpBook" src="data:image/png;base64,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" width="34" height="30" alt=""><div><strong>Menu Themes</strong><p>Clear waves to earn themes. Open the <b>Garden Book</b> from Home to preview and equip them.</p></div></div>
   </div>
   <button class="btn green firstHelpGo" data-action="firstHelpDone">GOT IT</button>
   <div class="firstHelpFooter">You can read the full How to Play guide anytime in Settings.</div>
@@ -1517,6 +1540,7 @@ body.g159 #upgrade .choice .buddyUpgradeIcon{
    <div class="helpCard"><b><span class="bbIcon bbSparkIcon" aria-hidden="true"></span> Fight Smart</b><div class="muted">Standing still fires faster in Story and Mosquito Mode. In Story Mode, get close to an enemy to hit harder.</div></div>
    <div class="helpCard helpBossCard"><b><canvas class="helpGameBugIcon" data-help-bug="hornet" width="64" height="64" aria-hidden="true"></canvas> Bosses</b><div class="muted">A boss appears every 5 waves. Learn its attacks and keep moving.</div></div>
    <div class="helpCard"><b><span class="bbIcon bbSparkIcon" aria-hidden="true"></span> Upgrades</b><div class="muted">Spend Leaves on permanent upgrades between runs.</div></div>
+   <div class="helpCard"><b><img class="helpBookIcon" src="data:image/png;base64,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" width="26" height="23" alt=""> Menu Themes</b><div class="muted">Clear waves to earn themes. Preview and equip them in the Garden Book.</div></div>
    <div class="helpCard"><b><canvas class="helpGameBugIcon helpMosquitoIcon" data-help-bug="mosquito" width="64" height="64" aria-hidden="true"></canvas> Mosquito Mode</b><div class="muted">Beat Wave 25 to unlock. <span class="bbTouchHelp">Tap your attack boost, health boost, or repellent button to use that ability.</span><span class="bbDesktopHelp">On WASD: 1 = 2x Attack Boost, 2 = Health Boost, 3 = Repellent.</span></div></div>
   </div>
   <button class="btn dark helpBack" data-action="settingsFromHelp">BACK TO SETTINGS</button>
@@ -1657,6 +1681,7 @@ const $=id=>document.getElementById(id);
 const screens=['home','achievements','bugs','cosmetics','base','gardenBook','goldShop','settings','help','firstHelp','upgrade','pause','goldFail','gameover','finalPrep','ending'];
 function screen(id){
  screens.forEach(s=>$(s).classList.toggle('hidden',s!==id));
+ document.body.classList.toggle('bbGoldRunMenus',game?.mode==='gold');
  if(id!=='none'){resetGameInput();document.body.dataset.bbPlaying='false'}else document.body.dataset.bbPlaying=String(!!game&&!game.over);
  syncGoldPresentation();syncGoldMusic();
 }
@@ -1707,6 +1732,34 @@ function readSaveJson(key,fallback){
 function saveObject(value){return !!value&&typeof value==='object'&&!Array.isArray(value)}
 function saveNumber(value,fallback=0,max=Number.MAX_SAFE_INTEGER){return typeof value==='number'&&Number.isFinite(value)?Math.min(max,Math.max(0,value)):fallback}
 function saveStringList(value,allowed=null){return Array.isArray(value)?[...new Set(value.filter(v=>typeof v==='string'&&v.length<=100&&(!allowed||allowed.includes(v))))].slice(0,256):[]}
+const MENU_THEMES=[
+ {id:'clover',name:'Clover Daylight',palette:['#d8edaa','#a6cf78','#528946','#ebf5cd','#bcd996','#6a9c4b','#21391c','#395234','#315c36','#ffffff73']},
+ {id:'journal',name:'Garden Journal',wave:5,palette:['#f8e8c6','#edd6a7','#c79e68','#fff3d5','#e5cf9f','#a3764a','#49301f','#624b36','#916747','#fff8dfb3']},
+ {id:'midnight',name:'Midnight Blue',wave:15,motif:'night',palette:['#455d82','#304565','#1b2945','#40587b','#293c5c','#839abd','#fbf7ed','#e4ebf4','#17243b','#e8f2ff44']},
+ {id:'clay',name:'Marigold Clay',wave:25,palette:['#f7cea5','#e4a47d','#b06452','#fce5c8','#edb88e','#ac6d4f','#542d20','#704433','#8c4339','#fff2d398']},
+ {id:'creek',name:'Creek Glass',wave:30,palette:['#caebe1','#8fc8c7','#3f8794','#e4f8ec','#a9dbd8','#528f8e','#203d41','#36565a','#28626c','#ffffffa0']},
+ {id:'redwood',name:'Redwood',wave:50,motif:'clay',palette:['#a56850','#754736','#442623','#7d5140','#55372f','#c18b69','#fff6e3','#f4dbca','#351d18','#ffe6c44a']},
+ {id:'berry',name:'Berry Canopy',wave:55,palette:['#d7bfd9','#b293bd','#785b8a','#f1e3ed','#d6bedb','#8d6994','#482d52','#5c4162','#56365e','#fff2ffa3']},
+ {id:'stone',name:'Stone Lantern',wave:60,palette:['#696261','#4e494b','#323038','#575252','#403c40','#b8a293','#fff5e6','#f0e0d6','#211f25','#ffead750']},
+ {id:'blackberry',name:'Blackberry Dusk',wave:100,motif:'berry',palette:['#80658b','#674973','#3f2c51','#694d75','#50395d','#b090b5','#fff4fd','#f1deef','#2a2037','#f5dffc4c']},
+ {id:'deep',name:'Deep Creek',swarm:25,motif:'creek',palette:['#477f83','#306369','#203e50','#3e6970','#2b505b','#7ab5af','#f1fff7','#d4f0ec','#1e3842','#c3f3e34d']}
+];
+const DEFAULT_MENU_THEME=MENU_THEMES[0].id;
+function normalizeMenuThemes(stored,progress){
+ const unlocked=saveStringList(stored?.unlocked,MENU_THEMES.map(theme=>theme.id));
+ // Old records track the wave reached. Only the previous wave is known cleared
+ // unless a milestone or achievement records a specific clear.
+ const earned=progress.achievementEarned;
+ const storyCleared=Math.max(progress.best-1,
+  progress.mainGameBeaten||earned.storyClearGold||earned.storyNoBoost?100:0,
+  earned.wave50?50:0,earned.beetle30||earned.butterfly30?30:0,
+  progress.endlessUnlocked||earned.mosquito?25:0,earned.wave10?10:0);
+ const swarmCleared=Math.max(progress.endlessBest-1,earned.mosquito50?49:0);
+ for(const theme of MENU_THEMES){
+  if((theme.id===DEFAULT_MENU_THEME||theme.wave<=storyCleared||theme.swarm<=swarmCleared)&&!unlocked.includes(theme.id))unlocked.push(theme.id);
+ }
+ return {unlocked,equipped:unlocked.includes(stored?.equipped)?stored.equipped:DEFAULT_MENU_THEME};
+}
 function normalizeSave(input={}){
  const src=saveObject(input)?input:{},u=saveObject(src.upgrades)?src.upgrades:{},settings=saveObject(src.settings)?src.settings:{},cos=saveObject(src.cosmetics)?src.cosmetics:{},legend=saveObject(src.legendaryGolden)?src.legendaryGolden:{},achievements=saveObject(src.achievements)?src.achievements:{},achievementProgress=saveObject(src.achievementProgress)?src.achievementProgress:{};
  const bugs=['ladybug','beetle','butterfly','golden'],standard=['beetle','butterfly'],out={schemaVersion:3,scrap:Math.floor(saveNumber(src.scrap)),best:Math.floor(saveNumber(src.best,0,100)),endlessBest:Math.floor(saveNumber(src.endlessBest)),goldBest:Math.floor(saveNumber(src.goldBest,0,50)),runs:Math.floor(saveNumber(src.runs)),goldLeaves:Math.floor(saveNumber(src.goldLeaves)),goldUnlocks:saveStringList(src.goldUnlocks,standard),bugPurchases:saveStringList(src.bugPurchases,standard),upgrades:{choices:0},settings:{music:settings.music!==false,sfx:settings.sfx!==false,damageNumbers:settings.damageNumbers!==false,volume:saveNumber(settings.volume,50,100),pcControls:settings.pcControls==='wasd'?'wasd':'mouse'},cosmetics:{owned:saveStringList(cos.owned,bugs.map(id=>'medieval:'+id)),equipped:{},medievalBundle:cos.medievalBundle===true,enabled:cos.enabled!==false},legendaryGolden:{revealed:legend.revealed===true||legend.owned===true,owned:legend.owned===true,noticeSeen:legend.noticeSeen===true},mainGameBeaten:src.mainGameBeaten===true,achievements:Object.fromEntries(ACHIEVEMENT_DEFS.map(a=>[a.id,achievements[a.id]===true])),achievementEarned:Object.fromEntries(ACHIEVEMENT_DEFS.map(a=>[a.id,achievements[a.id]===true||src.achievementEarned?.[a.id]===true])),achievementProgress:{littleBuddyPicks:Math.floor(saveNumber(achievementProgress.littleBuddyPicks,0,100))},discovered:saveStringList(src.discovered),unlocked:['ladybug']};
@@ -1729,6 +1782,7 @@ function normalizeSave(input={}){
  }
 
  out.endlessUnlocked=src.endlessUnlocked===true||out.mainGameBeaten||out.best>=26;
+ out.menuThemes=normalizeMenuThemes(src.menuThemes,out);
  return out;
 }
 function loadSave(){
@@ -1742,6 +1796,24 @@ function loadSave(){
  return normalizeSave(data);
 }
 let save=loadSave();
+function setMenuThemeColors(element,theme){
+ const keys=['top','middle','bottom','paper','paper-low','edge','ink','muted','shadow','glint'];
+ keys.forEach((key,index)=>element.style.setProperty('--mt-'+key,theme.palette[index]));
+ element.style.setProperty('--mt-art',`var(--mt-image-${theme.motif||theme.id})`);
+}
+function applyEquippedMenuTheme(){
+ const theme=MENU_THEMES.find(item=>item.id===save.menuThemes.equipped)||MENU_THEMES[0];
+ setMenuThemeColors(document.documentElement,theme);
+ document.documentElement.dataset.menuTheme=theme.id;
+}
+applyEquippedMenuTheme();
+function recordMenuThemeClear(run){
+ if(run.testMode||(run.mode!=='story'&&run.mode!=='endless'))return;
+ const field=run.mode==='story'?'wave':'swarm';
+ const unlocked=save.menuThemes.unlocked;
+ const earned=MENU_THEMES.filter(theme=>theme[field]<=run.wave&&!unlocked.includes(theme.id));
+ if(earned.length){unlocked.push(...earned.map(theme=>theme.id));persist()}
+}
 save.mainGameBeaten=save.mainGameBeaten===true;
 save.bugPurchases=Array.isArray(save.bugPurchases)?save.bugPurchases:[];
 save.unlocked=['ladybug'];
@@ -2354,7 +2426,7 @@ function resetGameProgress(){
  const kept=normalizeSave(save);
  if(leafPersistTimer){bbClearTimeout(leafPersistTimer);leafPersistTimer=0}
  game=null;clearRunRecovery();
- save=normalizeSave({iapTransactions:kept.iapTransactions,achievements:kept.achievements,achievementEarned:kept.achievementEarned,achievementProgress:kept.achievementProgress,goldLeaves:kept.goldLeaves,goldUnlocks:kept.goldUnlocks,bugPurchases:kept.bugPurchases,legendaryGolden:{owned:kept.legendaryGolden.owned,revealed:kept.legendaryGolden.owned,noticeSeen:kept.legendaryGolden.owned},settings:kept.settings,cosmetics:kept.cosmetics});
+ save=normalizeSave({iapTransactions:kept.iapTransactions,achievements:kept.achievements,achievementEarned:kept.achievementEarned,achievementProgress:kept.achievementProgress,goldLeaves:kept.goldLeaves,goldUnlocks:kept.goldUnlocks,bugPurchases:kept.bugPurchases,legendaryGolden:{owned:kept.legendaryGolden.owned,revealed:kept.legendaryGolden.owned,noticeSeen:kept.legendaryGolden.owned},settings:kept.settings,cosmetics:kept.cosmetics,menuThemes:kept.menuThemes});
  persist();buildBugScreen();buildShop();$('resetConfirm').classList.add('hidden');enterHomeCleanly();
  beep(180,.10,.022,'triangle');
 }
@@ -3246,6 +3318,7 @@ function completeWave(){
    return;
  }
  if(g.mode==='endless'){
+   recordMenuThemeClear(g);
    recordMosquitoModeWaveClear(g);
    if(g.wave%5===0){g.p.speed*=1.04;g.p.rate=Math.max(70,g.p.rate*.96);}
     saveRunRecovery('wave-clear');
@@ -3262,6 +3335,7 @@ function completeWave(){
    save.mainGameBeaten=true;
    persist();
  }
+ recordMenuThemeClear(g);
  recordStoryAchievementWaveClear(g);
  if(bossClear){
    g.p.hp=g.p.maxHp;
@@ -4648,6 +4722,7 @@ function completeGameEnding(preview=false,purifyOnly=false){
  clearEndingTimers();bossMusicStop();titleMusicStop(false);purifyMusicStop();creditsMusicStop();game.waveActive=false;game.intermission=true;game.paused=false;game.spawnLeft=0;
  game.enemies=game.enemies.filter(e=>e===game.finalBoss||(!e.dead&&e.kind==='gardenHeart'));
  const boss=game.finalBoss||game.boss;
+ if(!preview&&!purifyOnly&&game.mode==='story'&&game.wave===100)recordMenuThemeClear(game);
  if(!preview&&!purifyOnly){earnAchievement('storyClearGold');maybeGrantNoBoostStory(game,boss)}
  if(boss){boss.hp=0;boss.dying=true;boss.invuln=999;boss.state='chase';boss.vx=0;boss.vy=0}
  game.recoveryPhase='purification';
@@ -6656,11 +6731,72 @@ function renderGardenEnemy(canvas,id,isBoss){
  q.fillStyle='#334b31';q.font='900 46px system-ui';q.textAlign='center';q.textBaseline='middle';
  q.fillText('?',canvas.width/2,canvas.height/2);
 }
+let gardenThemePreview=DEFAULT_MENU_THEME;
+function menuThemeGoal(theme){
+ if(theme.id===DEFAULT_MENU_THEME)return 'Starting theme';
+ if(theme.swarm)return `Clear Swarm ${theme.swarm} in Mosquito Mode`;
+ if(theme.wave===100)return 'Beat Story Mode (Wave 100)';
+ return `Clear Story Wave ${theme.wave}`;
+}
+function renderGardenTheme(){
+ const theme=MENU_THEMES.find(item=>item.id===gardenThemePreview);
+ const equipped=save.menuThemes.equipped;
+ const isEquipped=theme.id===equipped,unlocked=save.menuThemes.unlocked.includes(theme.id);
+ $('gardenThemeName').textContent=theme.name;
+ $('gardenThemeGoal').textContent=menuThemeGoal(theme);
+ const art=$('gardenThemeArt'),equip=$('gardenThemeEquip');
+ art.setAttribute('aria-label',`Wave clear menu in ${theme.name}`);
+ setMenuThemeColors(art,theme);
+ equip.disabled=isEquipped||!unlocked;
+ equip.textContent=isEquipped?'✓ Equipped':unlocked?'Use Theme':'Locked';
+ for(const button of $('gardenThemeGrid').children){
+  const item=MENU_THEMES.find(entry=>entry.id===button.dataset.menuThemeChoice);
+  button.setAttribute('aria-pressed',String(item.id===theme.id));
+  button.querySelector('small').textContent=item.id===equipped?'Equipped'
+   :save.menuThemes.unlocked.includes(item.id)?'Unlocked'
+   :item.swarm?`Mosquito Swarm ${item.swarm}`:item.wave===100?'Beat Story Mode':`Story Wave ${item.wave}`;
+ }
+}
+function buildGardenThemes(){
+ gardenThemePreview=save.menuThemes.equipped;
+ const grid=$('gardenThemeGrid');
+ if(!grid.children.length){
+  grid.innerHTML=MENU_THEMES.map(theme=>`<button class="gardenThemeTile" type="button" data-menu-theme-choice="${theme.id}" aria-pressed="false"><span class="gardenThemeSwatch" aria-hidden="true"></span><span><strong>${theme.name}</strong><small></small></span></button>`).join('');
+  MENU_THEMES.forEach((theme,i)=>setMenuThemeColors(grid.children[i].firstElementChild,theme));
+ }
+ renderGardenTheme();
+}
+$('gardenThemeGrid').addEventListener('click',event=>{
+ const button=event.target.closest('[data-menu-theme-choice]');
+ if(!button)return;
+ gardenThemePreview=button.dataset.menuThemeChoice;
+ renderGardenTheme();
+});
+$('gardenThemeEquip').addEventListener('click',()=>{
+ const previous=save.menuThemes.equipped;
+ if(previous===gardenThemePreview||!save.menuThemes.unlocked.includes(gardenThemePreview))return;
+ save.menuThemes.equipped=gardenThemePreview;
+ if(persist())applyEquippedMenuTheme();
+ else save.menuThemes.equipped=previous;
+ renderGardenTheme();
+});
 function buildGardenBook(tab=gardenBookTab){
- syncGardenDiscoveryFromProgress();gardenBookTab=tab;
+ const themes=tab==='themes';
+ const book=$('gardenBook');
+ if(tab!==gardenBookTab)book.scrollTop=0;
+ gardenBookTab=tab;
+ book.classList.toggle('showGardenThemes',themes);
+ $('gardenBookGrid').classList.toggle('hidden',themes);
+ $('gardenThemes').classList.toggle('hidden',!themes);
+ document.querySelectorAll('.gardenTab').forEach(button=>{
+  const active=button.dataset.bookTab===tab;
+  button.classList.toggle('active',active);
+  button.setAttribute('aria-pressed',String(active));
+ });
+ if(themes){buildGardenThemes();return}
+ syncGardenDiscoveryFromProgress();
  const all=[...GARDEN_BOOK.playable,...GARDEN_BOOK.enemy,...GARDEN_BOOK.boss],found=all.filter(e=>save.discovered.includes(e.key)).length;
  $('gardenBookFound').textContent=found;$('gardenBookTotal').textContent=all.length;
- document.querySelectorAll('.gardenTab').forEach(b=>b.classList.toggle('active',b.dataset.bookTab===tab));
  const list=GARDEN_BOOK[tab]||GARDEN_BOOK.playable,grid=$('gardenBookGrid');
  grid.innerHTML=list.map((e,i)=>{
   const seen=save.discovered.includes(e.key);
