@@ -1373,7 +1373,7 @@ body.g159 #upgrade .choice .buddyUpgradeIcon{
     <div class="muted homeBestFancy">BEST WAVE&nbsp; <b id="homeBest">0</b><span id="endlessBestWrap" class="hidden"> &nbsp;•&nbsp; MOSQUITO MODE&nbsp; <b id="homeEndlessBest">0</b></span></div>
   </div>
   <div class="homeFooter">
-    <div class="versionCorner" aria-hidden="true">v19.1.0-ios.20</div>
+    <div class="versionCorner" aria-hidden="true">v19.1.0-ios.21</div>
     <button id="homeCreditsBtn" class="btn dark small hidden" data-action="credits" aria-label="Credits">CREDITS</button>
     <button id="globalSettingsBtn" class="btn dark small" data-action="settings" aria-label="Settings">⚙️ SETTINGS</button>
   </div>
@@ -5834,6 +5834,31 @@ function drawGoldRevealGlitch(age){
  }
  X.restore();
 }
+const playerDrawPoses=new WeakMap();
+function playerDrawPose(p,bugId,time,aimTurn,settling){
+ let pose=playerDrawPoses.get(p);
+ if(!pose||time<pose.time||time-pose.time>.15){
+   pose={time,pace:0,lean:0,phase:0};
+   playerDrawPoses.set(p,pose);
+   return pose;
+ }
+ const dt=time-pose.time;
+ if(dt===0)return pose;
+ pose.time=time;
+ const vx=settling?0:(p.motionX||0),vy=settling?0:(p.motionY||0);
+ const flight=bugId==='butterfly';
+ // Measure against the starting speed so slows and boosts affect the gait.
+ const pace=Math.min(1.5,Math.hypot(vx,vy)/280);
+ const sideways=(vx*Math.cos(p.face)+vy*Math.sin(p.face))/280;
+ const maxLean=flight?.11:bugId==='beetle'?.065:.09;
+ const targetLean=Math.max(-1,Math.min(1,sideways+aimTurn*pace*.75))*maxLean;
+ const ease=Math.min(1,dt*(flight?10:17));
+ pose.pace+=(pace-pose.pace)*ease;
+ pose.lean+=(targetLean-pose.lean)*ease;
+ const cadence=flight?6+12*pose.pace:14*pose.pace;
+ pose.phase=flight||pose.pace>.06?(pose.phase+dt*cadence)%(2*Math.PI):0;
+ return pose;
+}
 function draw(now=performance.now()){
  FRAME_NOW=now;
  X.globalAlpha=1;X.filter='none';X.globalCompositeOperation='source-over';X.shadowColor='transparent';X.shadowBlur=0;X.shadowOffsetX=0;X.shadowOffsetY=0;
@@ -6040,11 +6065,35 @@ function draw(now=performance.now()){
    X.globalAlpha=1
  }
  const p=game.p;
- // lively player: eases toward the enemy being attacked and gently bobs at idle
+ // Keep the usual aim and shadow. The movement pose only affects the sprite.
  let da=((p.faceTarget-p.face+Math.PI*3)%(Math.PI*2))-Math.PI;p.face+=da*.16;
  let bob=Math.sin(game.time*5.2)*1.4;
  X.fillStyle='#10241455';X.beginPath();X.ellipse(p.x,p.y+16,22,8,0,0,6.28);X.fill();
- const moveDX=(p.moveX??p.x)-p.x,moveDY=(p.moveY??p.y)-p.y,playerMoving=(moveDX*moveDX+moveDY*moveDY)>9,movePhase=game.time*(playerMoving?13:2.2),moveAmp=playerMoving?1.8:.35;X.save();X.translate(p.x,p.y+bob+((game.bugId||save.selected)==='ladybug'&&playerMoving?Math.sin(movePhase)*.45:0));X.rotate(p.face+((game.bugId||save.selected)==='ladybug'?Math.sin(movePhase*.5)*(playerMoving?.025:.008):0));X.scale(1+Math.sin(game.time*7)*.018,1-Math.sin(game.time*7)*.018);if((p.hurtFlash||0)>0){X.shadowColor='#ff3b30';X.shadowBlur=lateStoryBossFight?0:18;X.globalAlpha=.78+.22*Math.sin(FRAME_NOW/35)}drawPlayerStyled(X,(game.bugId||save.selected),p.r*2.05,false,movePhase,moveAmp);X.restore();
+ const bugId=game.bugId||save.selected;
+ const ladybug=bugId==='ladybug';
+ let movePhase,moveAmp,lift,lean;
+ if(mode==='story'||mode==='endless'){
+   const pose=playerDrawPose(p,bugId,game.time,da,game.finalPurify||game.over);
+   const moving=pose.pace>.06;
+   movePhase=pose.phase;
+   moveAmp=moving||bugId==='butterfly'?1.8:.35;
+   lift=ladybug&&moving?Math.sin(movePhase)*.45*Math.min(1,pose.pace):0;
+   lean=pose.lean;
+ }else{
+   const moveDX=(p.moveX??p.x)-p.x,moveDY=(p.moveY??p.y)-p.y;
+   const moving=moveDX*moveDX+moveDY*moveDY>9;
+   movePhase=game.time*(moving?13:2.2);
+   moveAmp=moving?1.8:.35;
+   lift=ladybug&&moving?Math.sin(movePhase)*.45:0;
+   lean=ladybug?Math.sin(movePhase*.5)*(moving?.025:.008):0;
+ }
+ X.save();
+ X.translate(p.x,p.y+bob+lift);
+ X.rotate(p.face+lean);
+ X.scale(1+Math.sin(game.time*7)*.018,1-Math.sin(game.time*7)*.018);
+ if((p.hurtFlash||0)>0){X.shadowColor='#ff3b30';X.shadowBlur=lateStoryBossFight?0:18;X.globalAlpha=.78+.22*Math.sin(FRAME_NOW/35)}
+ drawPlayerStyled(X,bugId,p.r*2.05,false,movePhase,moveAmp);
+ X.restore();
 
  // Little Buddy Army holds a wide, evenly spaced protective ring around the player.
  const armyHs=p.helperArmyHelpers||[];for(const h of armyHs){
@@ -6979,7 +7028,7 @@ const S=window.show;if(typeof S==='function')window.show=function(){const o=S.ap
 </script>
 
 
-<script src="mobile-game.js?v=19.1.0-ios.20"></script>
+<script src="mobile-game.js?v=19.1.0-ios.21"></script>
 <script src="native-store.js?v=19.1.0-ios.5"></script>
 <script src="mobile-ui.js?v=19.1.0-ios.10"></script>
 </body>
